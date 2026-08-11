@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Bimol Chandra Das</title>
+<meta name="description" content="A showcase of data analytics and business intelligence projects by Bimol Chandra Das, from SQL-driven insights to end-to-end BI dashboards.">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#121316">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bimol the Analyst">
+<meta property="og:title" content="Projects — Bimol Chandra Das">
+<meta property="og:description" content="A showcase of data analytics and business intelligence projects by Bimol Chandra Das, from SQL-driven insights to end-to-end BI dashboards.">
+<meta property="og:image" content="https://www.bimoltheanalyst.com/assets/og-image.jpg">
+<meta property="og:url" content="https://www.bimoltheanalyst.com/projects.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects — Bimol Chandra Das">
+<meta name="twitter:description" content="A showcase of data analytics and business intelligence projects by Bimol Chandra Das, from SQL-driven insights to end-to-end BI dashboards.">
+<meta name="twitter:image" content="https://www.bimoltheanalyst.com/assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* dark theme — matches the main résumé's palette */
+    --bg: #121316;
+    --card: #1c1e23;
+    --border: #212329;
+    --divider: #282a31;
+
+    --text-primary: #f4f5f6;
+    --text-secondary: #c7cbd4;
+    --text-tertiary: #818691;
+    --role-meta: #c1c4cd;
+
+    --accent: #3ddc84;
+    --accent-marker: #3af5a5;
+    --accent-tint: rgba(61, 220, 132, 0.14);
+
+    --font-serif: 'Source Serif 4', Georgia, serif;
+    --font-sans: 'IBM Plex Sans', -apple-system, "Segoe UI", sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+    --max-width: 1180px;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  /* NOTE: overflow-x:hidden on html/body is intentionally omitted on this page —
+     any non-visible overflow on an ancestor (even just on the x-axis) silently
+     breaks position:sticky for the stacked project cards below. All content on
+     this page already respects max-width/box-sizing, so it doesn't need it. */
+  body{
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap{ max-width: var(--max-width); margin: 0 auto; padding: 48px 32px 80px; }
+  .page-heading{
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin: 0 0 24px;
+  }
+
+  /* ===== SHARED SITE NAV ===== */
+  .site-nav-wrap{ position: sticky; top: 20px; z-index: 200; padding: 0 24px; margin-bottom: 8px; }
+  .site-nav{
+    max-width: 1180px; margin: 0 auto; height: 68px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 12px 0 24px;
+    background-color: #1C1E23; border: 1px solid #212329; border-radius: 999px;
+    backdrop-filter: blur(12px);
+  }
+  .site-nav-logo{ display: flex; align-items: center; flex-shrink: 0; }
+  .site-nav-logo img{ height: 26px; width: auto; display: block; }
+  .site-nav-links{ display: flex; align-items: center; gap: 28px; list-style: none; }
+  .site-nav-links a{
+    font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
+    color: #C1C4CD; transition: color .18s ease; white-space: nowrap;
+  }
+  .site-nav-links a:hover, .site-nav-links a.active{ color: #3DDC84; }
+  .site-nav-actions{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .site-icon-btn{
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid #212329; background-color: #17181c; color: #C1C4CD;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .18s ease, color .18s ease, transform .12s ease;
+  }
+  .site-icon-btn:hover{ border-color: #3DDC84; color: #3DDC84; }
+  .site-icon-btn:active{ transform: scale(0.94); }
+  .site-icon-btn svg{ width: 18px; height: 18px; }
+  .site-btn-resume{
+    height: 40px; padding: 0 20px; border-radius: 999px; border: none;
+    background-color: #3DDC84; color: #0B1410; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px; transition: filter .18s ease, transform .12s ease;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+  }
+  .site-btn-resume:hover{ filter: brightness(1.1); }
+  .site-btn-resume:active{ transform: scale(0.97); }
+  .site-menu-toggle{ display: none; }
+  .site-mobile-menu{ display: none; }
+  @media (max-width: 860px){ .site-nav-links{ display: none; } }
+  @media (max-width: 640px){
+    .site-nav-wrap{ padding: 0 14px; top: 14px; }
+    .site-nav{ height: 60px; padding: 0 8px 0 16px; }
+    .site-nav-logo img{ height: 20px; }
+    .site-btn-resume{ padding: 0 14px; font-size: 12px; height: 36px; }
+    .site-icon-btn{ width: 36px; height: 36px; }
+    .site-menu-toggle{ display: flex; }
+    .site-mobile-menu{
+      display: block; max-width: 1180px; margin: 8px auto 0;
+      background-color: #1C1E23; border: 1px solid #212329; border-radius: 18px;
+      overflow: hidden; max-height: 0; transition: max-height .25s ease;
+    }
+    .site-mobile-menu.open{ max-height: 320px; }
+    .site-mobile-menu ul{ list-style: none; padding: 6px 8px; }
+    .site-mobile-menu a{
+      display: block; padding: 12px 14px; font-size: 14px; font-weight: 600;
+      color: #C1C4CD; border-radius: 10px; text-decoration: none;
+    }
+    .site-mobile-menu a:hover{ color: #3DDC84; background-color: #17181c; }
+  }
+
+  .site-btn-resume{ box-shadow: 0 0 0 1px rgba(61,220,132,0.35), 0 2px 10px -2px rgba(61,220,132,0.45); }
+
+  /* very narrow phones — prevent header overflow (QA BUG-006) */
+  @media (max-width: 380px){
+    .site-nav{ gap: 6px; padding: 0 6px 0 12px; }
+    .site-nav-logo img{ height: 18px; }
+    .site-btn-resume{ display: none; }
+  }
+
+  /* ===== SHARED QR MODAL ===== */
+  .site-overlay{
+    position: fixed; inset: 0; z-index: 300;
+    background-color: rgba(6, 7, 8, 0.72); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .site-overlay.open{ opacity: 1; pointer-events: auto; }
+  .site-qr-card{
+    position: relative; width: min(90vw, 400px);
+    background-color: #1C1E23; border: 1px solid #212329; border-radius: 20px;
+    padding: 32px 28px 28px; text-align: center;
+    transform: scale(0.94) translateY(10px); transition: transform .22s ease;
+  }
+  .site-overlay.open .site-qr-card{ transform: scale(1) translateY(0); }
+  .site-qr-close{
+    position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+    border-radius: 50%; border: 1px solid #212329; background: none;
+    color: #C1C4CD; font-size: 16px; display: flex; align-items: center;
+    justify-content: center; transition: border-color .18s ease, color .18s ease;
+  }
+  .site-qr-close:hover{ border-color: #3DDC84; color: #3DDC84; }
+  .site-qr-title{ font-size: 15px; font-weight: 700; letter-spacing: 1.4px; color: #F4F5F6; margin-bottom: 20px; }
+  .site-qr-frame{
+    width: 200px; height: 200px; margin: 0 auto 18px;
+    border: 1px solid #282A31; border-radius: 12px; background-color: #0f1013;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .site-qr-frame img{ width: 100%; height: 100%; }
+  .site-qr-caption{ font-size: 13px; color: #C1C4CD; line-height: 1.5; }
+
+  /* ===== PROJECTS PAGE — STACKED SCROLL CARDS ===== */
+  :root{
+    --stack-base: 160.5px;
+    --stack-step: 39.5px;
+    --stack-shrink: 0.00625;
+  }
+  .projects-page{ max-width: 1180px; margin: 0 auto; }
+
+  .project-section-title-wrap{ display: flex; justify-content: center; margin: 20px 0 48px; }
+  .project-section-title{
+    font-family: var(--font-sans);
+    font-size: 18px; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 16px 44px;
+    border-radius: 999px;
+  }
+
+  .project-stack{ position: relative; padding-bottom: 72px; }
+  .project-stack-item{
+    position: sticky;
+    padding-bottom: 32px;
+  }
+
+  .project-card{
+    position: relative;
+    max-width: 1121px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    transform-origin: top center;
+    transition: transform .3s ease-out, box-shadow .3s ease-out, opacity .3s ease-out;
+    padding: 40px;
+    overflow: hidden;
+  }
+  .project-card::before{
+    content: "";
+    position: absolute; inset: 0; z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  /* unique translucent tint per project */
+  .project-card.tint-1::before{ background-image: radial-gradient(circle at 8% 0%, rgba(76,130,220,0.20), transparent 55%); }
+  .project-card.tint-2::before{ background-image: radial-gradient(circle at 8% 0%, rgba(160,90,220,0.20), transparent 55%); }
+  .project-card.tint-3::before{ background-image: radial-gradient(circle at 8% 0%, rgba(150,60,90,0.20), transparent 55%); }
+  .project-card.tint-4::before{ background-image: radial-gradient(circle at 8% 0%, rgba(61,220,132,0.16), transparent 55%); }
+  .project-card.tint-5::before{ background-image: radial-gradient(circle at 8% 0%, rgba(220,160,60,0.18), transparent 55%); }
+  .project-card.tint-6::before{ background-image: radial-gradient(circle at 8% 0%, rgba(60,160,220,0.18), transparent 55%); }
+  .project-card.tint-7::before{ background-image: radial-gradient(circle at 8% 0%, rgba(220,90,140,0.18), transparent 55%); }
+  .project-card.tint-8::before{ background-image: radial-gradient(circle at 8% 0%, rgba(120,140,220,0.18), transparent 55%); }
+  .project-card.tint-9::before{ background-image: radial-gradient(circle at 8% 0%, rgba(200,150,80,0.18), transparent 55%); }
+  .project-card.tint-10::before{ background-image: radial-gradient(circle at 8% 0%, rgba(90,190,190,0.18), transparent 55%); }
+
+  .project-card-grid{
+    position: relative; z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .project-card-text{
+    flex: 1 1 612px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+  .project-card-image{
+    position: relative;
+    flex: 0 0 429px;
+    width: 429px;
+    height: 241px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background-color: #171a20;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+
+  .project-like-btn{
+    position: absolute; top: 20px; right: 20px; z-index: 6;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    transition: border-color .18s ease, color .18s ease, transform .12s ease;
+  }
+  .project-like-btn:hover{ border-color: var(--accent); color: var(--accent); }
+  .project-like-btn:active{ transform: scale(0.94); }
+  .project-like-btn.liked{ color: var(--accent); border-color: var(--accent); background: var(--accent-tint); }
+  .project-like-btn svg{ width: 14px; height: 14px; flex-shrink: 0; }
+  .project-like-btn.liked svg{ fill: var(--accent); stroke: var(--accent); }
+
+  .project-likes-count{
+    position: absolute; bottom: 14px; right: 20px; z-index: 3;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--text-tertiary);
+  }
+
+  .project-card-kicker{
+    font-size: 14px; color: var(--role-meta);
+    margin-bottom: 16px;
+  }
+  .project-card-title{
+    display: block;
+    font-family: var(--font-sans); font-size: 28px; font-weight: 700; line-height: 1.25;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, var(--accent-marker), var(--accent) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .project-card-divider{ border: none; border-top: 1px solid var(--divider); margin-bottom: 18px; max-width: 320px; }
+  .project-card-tagline{ font-size: 17.6px; font-weight: 500; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
+  .project-card-tags{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .project-card-tag{
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--role-meta);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .project-card-cta{
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 138px; height: 48px;
+    background: var(--text-primary); color: var(--bg);
+    font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+    padding: 0 24px;
+    border-radius: 999px;
+    transition: filter .18s ease, transform .12s ease;
+  }
+  .project-card-cta:hover{ filter: brightness(0.92); }
+  .project-card-cta:active{ transform: scale(0.97); }
+
+  @media (max-width: 780px){
+    .project-card{ padding: 28px 24px; }
+    .project-card-grid{ flex-direction: column-reverse; gap: 24px; }
+    .project-card-text{ flex: 1 1 auto; }
+    .project-card-image{ flex: 0 0 auto; width: 100%; height: 200px; }
+    .like-btn-top{ top: 16px; right: 16px; }
+  }
+  @media (max-width: 640px){
+    :root{ --stack-base: 92px; --stack-step: 26px; }
+    .wrap{ padding: 32px 20px; }
+    .project-card-title{ font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav-wrap">
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" class="site-nav-logo"><img src="assets/logo.png" alt="Bimol the Analyst"></a>
+    <ul class="site-nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="media.html">Media</a></li>
+    </ul>
+    <div class="site-nav-actions">
+      <button class="site-icon-btn" id="qrOpenBtn" aria-haspopup="dialog" aria-controls="qrOverlay" title="Scan to connect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4"/></svg>
+      </button>
+      <a class="site-btn-resume" href="assets/resume.pdf" target="_blank" rel="noopener">RESUME</a>
+      <button class="site-icon-btn site-menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileMenu" title="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="site-mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="site-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="site-qr-card">
+    <button class="site-qr-close" id="qrCloseBtn" aria-label="Close">×</button>
+    <p class="site-qr-title" id="qrTitle">SCAN TO CONNECT</p>
+    <div class="site-qr-frame">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=15-17-19&color=199-203-212&data=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fbimolcdas%2F" alt="QR code to Bimol Chandra Das's LinkedIn profile" loading="lazy">
+    </div>
+    <p class="site-qr-caption">Scan to connect with me on LinkedIn.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="projects-page">
+    <div class="project-section-title-wrap">
+      <h1 class="project-section-title">My Projects</h1>
+    </div>
+    <div class="project-stack" id="projectStack">
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 0); z-index: 1;">
+        <article class="project-card tint-1" style="transform: scale(calc(1 - var(--stack-shrink) * 0));">
+          <button class="project-like-btn" data-index="0" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">SQL • Tableau • Data Visualization</div>
+              <span class="project-card-title">SQL-Driven Insights from Web and Transactional Data</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Queried and joined web and transactional datasets to uncover customer behavior and business performance trends, visualized through an interactive Tableau dashboard.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">SQL</span>
+                <span class="project-card-tag">Tableau</span>
+                <span class="project-card-tag">Data Visualization</span>
+              </div>
+              <a class="project-card-cta" href="https://public.tableau.com/app/profile/bimol.chandra.das/viz/shared/FFG9STC28" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-10-1.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 1); z-index: 2;">
+        <article class="project-card tint-2" style="transform: scale(calc(1 - var(--stack-shrink) * 1));">
+          <button class="project-like-btn" data-index="1" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Tableau • Market Research • Energy</div>
+              <span class="project-card-title">American Energy Market Regulatory (AEMR) Case Study</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Analyzed U.S. energy market structures, regulatory frameworks, and market behavior, translating complex data into a clear, decision-focused Tableau dashboard.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Tableau</span>
+                <span class="project-card-tag">Regulatory Analysis</span>
+                <span class="project-card-tag">Energy Markets</span>
+              </div>
+              <a class="project-card-cta" href="https://public.tableau.com/app/profile/bimol.chandra.das/viz/shared/FFG9STC28" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/02/Asset-10.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 2); z-index: 3;">
+        <article class="project-card tint-3" style="transform: scale(calc(1 - var(--stack-shrink) * 2));">
+          <button class="project-like-btn" data-index="2" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Tableau • Sales • Profitability</div>
+              <span class="project-card-title">ChemCorp Sales and Profitability Analysis</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Built a Tableau Story exploring sales performance, profitability drivers, and category trends for ChemCorp using narrative-driven data visualization.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Tableau</span>
+                <span class="project-card-tag">Data Storytelling</span>
+                <span class="project-card-tag">Sales Analysis</span>
+              </div>
+              <a class="project-card-cta" href="https://public.tableau.com/views/ChemcorpIncorporated_17357891589510/Story1" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-9.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 3); z-index: 4;">
+        <article class="project-card tint-4" style="transform: scale(calc(1 - var(--stack-shrink) * 3));">
+          <button class="project-like-btn" data-index="3" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Jupyter Notebook • Behavioral Analytics</div>
+              <span class="project-card-title">User Screen Time Patterns &amp; Notification Impact Analysis</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Conducted exploratory analysis of screen-time and notification data in Python to uncover behavioral usage patterns and their impact on user engagement.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Jupyter Notebook</span>
+                <span class="project-card-tag">Exploratory Analysis</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Analyzing-Screen-Time-With-Python" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-10.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 4); z-index: 5;">
+        <article class="project-card tint-5" style="transform: scale(calc(1 - var(--stack-shrink) * 4));">
+          <button class="project-like-btn" data-index="4" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Power BI • Sales Analytics • Dashboarding</div>
+              <span class="project-card-title">Comprehensive Sales Data Analytics Project with Power BI</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Modeled sales data and built an interactive Power BI dashboard reporting revenue, profitability, and key performance trends for faster business decision-making.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Power BI</span>
+                <span class="project-card-tag">Data Modeling</span>
+                <span class="project-card-tag">KPI Reporting</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Sales-Data-Analytics-Project-with-Power-BI" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-10-1.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 5); z-index: 6;">
+        <article class="project-card tint-6" style="transform: scale(calc(1 - var(--stack-shrink) * 5));">
+          <button class="project-like-btn" data-index="5" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">R • Data Science • Capstone</div>
+              <span class="project-card-title">Applied Data Science with R Capstone</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Completed an applied data science capstone in R, covering the full workflow from data cleaning and exploration to statistical modeling and presentation of findings.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">R</span>
+                <span class="project-card-tag">Statistical Modeling</span>
+                <span class="project-card-tag">Data Science</span>
+              </div>
+              <a class="project-card-cta" href="https://1drv.ms/p/s!AhvqTMF6Mhw1jAxzY0d6EwpnkL1l?e=gDEsYB" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-8-1.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 6); z-index: 7;">
+        <article class="project-card tint-7" style="transform: scale(calc(1 - var(--stack-shrink) * 6));">
+          <button class="project-like-btn" data-index="6" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Statistical Analysis</div>
+              <span class="project-card-title">Statistical Insights on Car Mileage Efficiency</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Applied statistical analysis techniques in Python to evaluate car mileage efficiency and identify the key factors driving fuel performance.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Statistics</span>
+                <span class="project-card-tag">Data Analysis</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Statistical-Analysis-on-Car-Mileage" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-8-2.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 7); z-index: 8;">
+        <article class="project-card tint-8" style="transform: scale(calc(1 - var(--stack-shrink) * 7));">
+          <button class="project-like-btn" data-index="7" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Clustering • Forecasting</div>
+              <span class="project-card-title">Data-Driven Optimization of Store Formats Using Sales Clustering</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Applied clustering techniques to sales data to optimize store formats and built forecasting models to support new store launch decisions.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Clustering</span>
+                <span class="project-card-tag">Sales Forecasting</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/New-Store-Launch-Forecasting" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-8-3.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 8); z-index: 9;">
+        <article class="project-card tint-9" style="transform: scale(calc(1 - var(--stack-shrink) * 8));">
+          <button class="project-like-btn" data-index="8" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Exploratory Analysis • Visualization</div>
+              <span class="project-card-title">Marketing Data Analysis with Visual Insights</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Performed exploratory and statistical analysis of marketing data in Python, translating findings into clear visual representations of campaign performance.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Statistical Analysis</span>
+                <span class="project-card-tag">Data Visualization</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Exploratory-and-statistical-analysis-with-visual-representation-of-marketing-dat" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-10-2.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 9); z-index: 10;">
+        <article class="project-card tint-10" style="transform: scale(calc(1 - var(--stack-shrink) * 9));">
+          <button class="project-like-btn" data-index="9" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Regression • Predictive Modeling</div>
+              <span class="project-card-title">Predictive Modeling with Regression in Python</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Built linear and logistic regression models in Python to predict outcomes and evaluate relationships between key variables.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Regression</span>
+                <span class="project-card-tag">Predictive Modeling</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Linear-and-Logistic-Regression" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-8-6.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script>
+  const menuToggleBtn = document.getElementById('menuToggleBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggleBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggleBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuToggleBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  const qrOpenBtn = document.getElementById('qrOpenBtn');
+  const qrOverlay = document.getElementById('qrOverlay');
+  const qrCloseBtn = document.getElementById('qrCloseBtn');
+  function openQr() { qrOverlay.classList.add('open'); }
+  function closeQr() { qrOverlay.classList.remove('open'); }
+  qrOpenBtn.addEventListener('click', openQr);
+  qrCloseBtn.addEventListener('click', closeQr);
+  qrOverlay.addEventListener('click', (e) => { if (e.target === qrOverlay) closeQr(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQr(); });
+
+  const likeBtns = document.querySelectorAll('.project-like-btn');
+  likeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const liked = btn.classList.toggle('liked');
+      const card = btn.closest('.project-card');
+      const displayEl = card ? card.querySelector('.likes-display') : null;
+      if (!displayEl) return;
+      let count = parseInt(displayEl.textContent, 10) || 0;
+      count = liked ? count + 1 : count - 1;
+      displayEl.textContent = count;
+    });
+  });
+</script>
+
+</body>
+</html>

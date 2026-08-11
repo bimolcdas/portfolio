@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiences — Bimol Chandra Das</title>
+<meta name="description" content="Explore Bimol Chandra Das's professional experience, technical skills, education, and certifications as a Data Analyst specializing in logistics and supply chain analytics.">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#121316">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bimol the Analyst">
+<meta property="og:title" content="Experiences — Bimol Chandra Das">
+<meta property="og:description" content="Explore Bimol Chandra Das's professional experience, technical skills, education, and certifications as a Data Analyst specializing in logistics and supply chain analytics.">
+<meta property="og:image" content="https://www.bimoltheanalyst.com/assets/og-image.jpg">
+<meta property="og:url" content="https://www.bimoltheanalyst.com/experiences.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Experiences — Bimol Chandra Das">
+<meta name="twitter:description" content="Explore Bimol Chandra Das's professional experience, technical skills, education, and certifications as a Data Analyst specializing in logistics and supply chain analytics.">
+<meta name="twitter:image" content="https://www.bimoltheanalyst.com/assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #121316;
+    --bg-elevated: #1a1c20;
+    --card: #1c1e23;
+    --card-hover: #212429;
+    --border: #212329;
+    --divider: #282a31;
+    --text-primary: #f4f5f6;
+    --text-secondary: #c7cbd4; /* boosted contrast vs. typical light-gray */
+    --text-tertiary: #818691;
+    --role-meta: #c1c4cd;
+    --accent: #3ddc84;
+    --accent-dim: rgba(61, 220, 132, 0.14);
+    --accent-line: rgba(61, 220, 132, 0.35);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --radius: 16px;
+    --max-width: 1180px;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  /* NOTE: overflow-x:hidden on html/body is intentionally omitted here —
+     any non-visible overflow on an ancestor (even just on the x-axis) silently
+     breaks position:sticky for the nav bar below. All content on this page
+     already respects max-width/box-sizing, so it doesn't need it. */
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+  body{
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; text-decoration: none; }
+  .page-heading{
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin: 0 0 24px;
+  }
+  ::selection{ background: var(--accent-dim); color: var(--accent); }
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap{
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  /* ---------- NAV ---------- */
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--accent);
+    color: var(--bg);
+    background: var(--accent);
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 24px rgba(61,220,132,0.25); }
+  .btn:active{ transform: translateY(0); }
+  .btn.ghost{
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+  .btn.ghost:hover{ border-color: var(--accent); color: var(--accent); box-shadow:none; }
+  /* ---------- SHARED CONTENT GRID (keeps Experience cards aligned) ---------- */
+  :root{
+    --gutter: 48px;         /* timeline marker column, desktop */
+    --gutter-tablet: 40px;
+    --gutter-mobile: 32px;
+    --gutter-gap: 16px;     /* space between marker column and card column */
+  }
+  /* Wrap any card group in this to line its left/right edges up with the
+     timeline card column (used by Expertise, Education, Credentials,
+     Honors & Leadership). */
+  .card-align{
+    padding-left: calc(var(--gutter) + var(--gutter-gap));
+    box-sizing: border-box;
+  }
+
+  /* ---------- HERO ---------- */
+  .exp-hero{
+    padding-top: 48px;
+    padding-bottom: 36px;
+    text-align: center;
+  }
+  .hero-title{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 52px);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  .hero-sub{
+    max-width: 620px;
+    margin: 14px auto 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  .hero-facts{
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin: 22px 0 0;
+  }
+  .fact-chip{
+    font-family: var(--font-mono);
+    font-size: 12.5px; font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    padding: 56px 0;
+    scroll-margin-top: 100px;
+    border-bottom: 1px solid var(--divider);
+  }
+  section:last-of-type{ border-bottom: none; }
+  #experience{ padding-top: 8px; }
+  .section-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  #experience .section-head{ margin-bottom: 28px; }
+  .section-head h2{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 2.6vw, 32px);
+    color: var(--text-primary);
+  }
+  .section-head .tag{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  :root{
+    --marker-size: 16px;
+    --marker-size-mobile: 13px;
+    --line-color: #5a616c;
+    --marker-color: #3af5a5;
+  }
+  .experience-timeline{
+    position: relative;
+  }
+  .timeline-item{
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--gutter) minmax(0, 1fr);
+    column-gap: var(--gutter-gap);
+    margin-bottom: 32px;
+  }
+  .timeline-item:last-child{ margin-bottom: 0; }
+  .timeline-marker{
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: start;
+    margin-top: 6px;
+    width: var(--marker-size);
+    height: var(--marker-size);
+    border-radius: 50%;
+    background: var(--marker-color);
+    border: 2px solid var(--bg);
+    z-index: 3;
+    pointer-events: none;
+  }
+  /* JS sets top + height per pair so the line runs exactly marker-center to marker-center */
+  .timeline-connector{
+    position: absolute;
+    left: calc(var(--gutter) / 2 - 1px);
+    width: 2px;
+    background: var(--line-color);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .timeline-content{
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 32px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .timeline-content:hover{ border-color: var(--accent-line); background: var(--card-hover); }
+  .timeline-company{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .role-title{
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16.5px;
+    color: var(--text-primary);
+  }
+  .role-meta{
+    margin-top: 5px;
+    font-size: 13.5px;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+  }
+  .role-meta .sep{ color: var(--text-tertiary); margin: 0 8px; }
+  .exp-bullets{
+    margin-top: 16px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-bullets li{
+    position: relative;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .exp-bullets li::before{
+    content:"";
+    position: absolute;
+    left: 0; top: 9px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .8;
+  }
+  .exp-bullets strong{ color: var(--accent); font-weight: 600; }
+  .tag-row{
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  /* ---------- CORE EXPERTISE ---------- */
+  .skills-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .skill-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px 22px;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+  .skill-card:hover{ border-color: var(--accent-line); background: var(--card-hover); transform: translateY(-1px); }
+  .skill-card h3{
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+  }
+  .skill-card h3::before{
+    content:"";
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .pill-group{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill-group .pill:hover{ border-color: var(--accent-line); color: var(--text-primary); }
+  /* ---------- EDUCATION + CREDENTIALS ---------- */
+  .edu-cred-grid{
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .edu-cred-col-label{
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+  .edu-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .edu-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .edu-degree{
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 4px;
+    color: var(--text-primary);
+  }
+  .edu-school{
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 500;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: 12.5px;
+  }
+  .edu-meta{
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--text-tertiary);
+  }
+  .gpa-badge{
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-line);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  /* ---------- CREDENTIALS ---------- */
+  .cert-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .cert-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+    cursor: pointer;
+  }
+  .cert-card:hover{ border-color: var(--accent-line); background: var(--card-hover); transform: translateY(-1px); }
+  .cert-icon{
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  .cert-body{ flex: 1 1 auto; min-width: 0; }
+  .cert-name{ font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--text-primary); }
+  .cert-org{
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+  }
+  .cert-link{
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  /* ---------- HONORS & LEADERSHIP (compact split) ---------- */
+  .leadership-split{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .subsection-head{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .subsection-icon{
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent-line);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+  .subsection-icon svg{ width: 17px; height: 17px; }
+  .subsection-head h3{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text-primary);
+  }
+  .honors-list{
+    position: relative;
+    list-style: none;
+    padding-left: 26px;
+  }
+  .honors-list::before{
+    content:"";
+    position: absolute;
+    left: 4px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line-color);
+  }
+  .honors-list li{
+    position: relative;
+    padding: 8px 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+  .honors-list li::before{
+    content:"";
+    position: absolute;
+    left: -26px; top: 14px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .honors-list li strong{ color: var(--text-primary); font-weight: 600; }
+  .honors-list .divider{ color: var(--text-tertiary); margin: 0 4px; }
+  .leadership-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .leadership-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+  .leadership-card:hover{ border-color: var(--accent-line); background: var(--card-hover); transform: translateY(-1px); }
+  .leadership-role{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+  }
+  .leadership-card p{
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .leadership-card p.org{ color: var(--text-primary); font-weight: 500; }
+  /* ---------- CAREER CTA ---------- */
+  .cta-panel{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    text-align: center;
+  }
+  .cta-panel h2{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(22px, 2.4vw, 28px);
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+  .cta-panel p{
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto 26px;
+  }
+  .cta-actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  /* ---------- MOBILE ---------- */
+  @media (max-width: 768px){
+    :root{ --gutter: var(--gutter-mobile); }
+    .wrap{ padding-left: 20px; padding-right: 20px; }
+    body{ font-size: 16px; }
+    section{ padding: 40px 0; }
+    .exp-hero{ padding-top: 32px; padding-bottom: 24px; }
+    .hero-facts{ margin: 18px 0 0; }
+    #experience{ padding-top: 8px; }
+    #experience .section-head{ margin-bottom: 20px; }
+    .card-align{ padding-left: calc(var(--gutter-mobile) + var(--gutter-gap)); }
+    .timeline-item{
+      grid-template-columns: var(--gutter-mobile) minmax(0, 1fr);
+    }
+    .timeline-item{ margin-bottom: 24px; }
+    .timeline-marker{
+      width: var(--marker-size-mobile);
+      height: var(--marker-size-mobile);
+    }
+    .timeline-connector{ left: calc(var(--gutter-mobile) / 2 - 1px); }
+    .timeline-content{ padding: 24px 20px; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .edu-cred-grid{ grid-template-columns: 1fr; gap: 28px; }
+    .edu-grid, .cert-grid{ grid-template-columns: 1fr; }
+    .leadership-split{ grid-template-columns: 1fr; gap: 28px; }
+    .cta-panel{ padding: 28px 22px; }
+    .cta-actions{ flex-direction: column; align-items: stretch; }
+    .btn.full-width-mobile{ width: 100%; justify-content: center; }
+  }
+  @media (min-width: 769px) and (max-width: 1024px){
+    :root{ --gutter: var(--gutter-tablet); }
+    .wrap{ padding-left: 24px; padding-right: 24px; }
+  }
+
+  /* ===== SHARED SITE NAV ===== */
+  .site-nav-wrap{ position: sticky; top: 20px; z-index: 200; padding: 0 24px; margin-bottom: 8px; }
+  .site-nav{
+    max-width: 1180px; margin: 0 auto; height: 68px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 12px 0 24px;
+    background-color: #1C1E23; border: 1px solid #212329; border-radius: 999px;
+    backdrop-filter: blur(12px);
+  }
+  .site-nav-logo{ display: flex; align-items: center; flex-shrink: 0; }
+  .site-nav-logo img{ height: 26px; width: auto; display: block; }
+  .site-nav-links{ display: flex; align-items: center; gap: 28px; list-style: none; }
+  .site-nav-links a{
+    font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
+    color: #C1C4CD; transition: color .18s ease; white-space: nowrap;
+  }
+  .site-nav-links a:hover, .site-nav-links a.active{ color: #3DDC84; }
+  .site-nav-actions{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .site-icon-btn{
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid #212329; background-color: #17181c; color: #C1C4CD;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .18s ease, color .18s ease, transform .12s ease;
+  }
+  .site-icon-btn:hover{ border-color: #3DDC84; color: #3DDC84; }
+  .site-icon-btn:active{ transform: scale(0.94); }
+  .site-icon-btn svg{ width: 18px; height: 18px; }
+  .site-btn-resume{
+    height: 40px; padding: 0 20px; border-radius: 999px; border: none;
+    background-color: #3DDC84; color: #0B1410; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px; transition: filter .18s ease, transform .12s ease;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+  }
+  .site-btn-resume:hover{ filter: brightness(1.1); }
+  .site-btn-resume:active{ transform: scale(0.97); }
+  .site-menu-toggle{ display: none; }
+  .site-mobile-menu{ display: none; }
+  @media (max-width: 860px){ .site-nav-links{ display: none; } }
+  @media (max-width: 640px){
+    .site-nav-wrap{ padding: 0 14px; top: 14px; }
+    .site-nav{ height: 60px; padding: 0 8px 0 16px; }
+    .site-nav-logo img{ height: 20px; }
+    .site-btn-resume{ padding: 0 14px; font-size: 12px; height: 36px; }
+    .site-icon-btn{ width: 36px; height: 36px; }
+    .site-menu-toggle{ display: flex; }
+    .site-mobile-menu{
+      display: block; max-width: 1180px; margin: 8px auto 0;
+      background-color: #1C1E23; border: 1px solid #212329; border-radius: 18px;
+      overflow: hidden; max-height: 0; transition: max-height .25s ease;
+    }
+    .site-mobile-menu.open{ max-height: 320px; }
+    .site-mobile-menu ul{ list-style: none; padding: 6px 8px; }
+    .site-mobile-menu a{
+      display: block; padding: 12px 14px; font-size: 14px; font-weight: 600;
+      color: #C1C4CD; border-radius: 10px; text-decoration: none;
+    }
+    .site-mobile-menu a:hover{ color: #3DDC84; background-color: #17181c; }
+  }
+
+  .site-btn-resume{ box-shadow: 0 0 0 1px rgba(61,220,132,0.35), 0 2px 10px -2px rgba(61,220,132,0.45); }
+
+  /* very narrow phones — prevent header overflow (QA BUG-006) */
+  @media (max-width: 380px){
+    .site-nav{ gap: 6px; padding: 0 6px 0 12px; }
+    .site-nav-logo img{ height: 18px; }
+    .site-btn-resume{ display: none; }
+  }
+
+  /* ===== SHARED QR MODAL ===== */
+  .site-overlay{
+    position: fixed; inset: 0; z-index: 300;
+    background-color: rgba(6, 7, 8, 0.72); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .site-overlay.open{ opacity: 1; pointer-events: auto; }
+  .site-qr-card{
+    position: relative; width: min(90vw, 400px);
+    background-color: #1C1E23; border: 1px solid #212329; border-radius: 20px;
+    padding: 32px 28px 28px; text-align: center;
+    transform: scale(0.94) translateY(10px); transition: transform .22s ease;
+  }
+  .site-overlay.open .site-qr-card{ transform: scale(1) translateY(0); }
+  .site-qr-close{
+    position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+    border-radius: 50%; border: 1px solid #212329; background: none;
+    color: #C1C4CD; font-size: 16px; display: flex; align-items: center;
+    justify-content: center; transition: border-color .18s ease, color .18s ease;
+  }
+  .site-qr-close:hover{ border-color: #3DDC84; color: #3DDC84; }
+  .site-qr-title{ font-size: 15px; font-weight: 700; letter-spacing: 1.4px; color: #F4F5F6; margin-bottom: 20px; }
+  .site-qr-frame{
+    width: 200px; height: 200px; margin: 0 auto 18px;
+    border: 1px solid #282A31; border-radius: 12px; background-color: #0f1013;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .site-qr-frame img{ width: 100%; height: 100%; }
+  .site-qr-caption{ font-size: 13px; color: #C1C4CD; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header class="site-nav-wrap">
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" class="site-nav-logo"><img src="assets/logo.png" alt="Bimol the Analyst"></a>
+    <ul class="site-nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="experiences.html" class="active">Experiences</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="media.html">Media</a></li>
+    </ul>
+    <div class="site-nav-actions">
+      <button class="site-icon-btn" id="qrOpenBtn" aria-haspopup="dialog" aria-controls="qrOverlay" title="Scan to connect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4"/></svg>
+      </button>
+      <a class="site-btn-resume" href="assets/resume.pdf" target="_blank" rel="noopener">RESUME</a>
+      <button class="site-icon-btn site-menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileMenu" title="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="site-mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="site-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="site-qr-card">
+    <button class="site-qr-close" id="qrCloseBtn" aria-label="Close">×</button>
+    <p class="site-qr-title" id="qrTitle">SCAN TO CONNECT</p>
+    <div class="site-qr-frame">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=15-17-19&color=199-203-212&data=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fbimolcdas%2F" alt="QR code to Bimol Chandra Das's LinkedIn profile" loading="lazy">
+    </div>
+    <p class="site-qr-caption">Scan to connect with me on LinkedIn.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="hero" class="exp-hero">
+    <h1 class="hero-title">Experience</h1>
+    <p class="hero-sub">I turn messy operations data into decisions — building automated reporting, BI dashboards, and forecasting models that drive measurable gains across logistics, retail, and marketplace teams.</p>
+    <div class="hero-facts">
+      <span class="fact-chip">5+ Years Experience</span>
+      <span class="fact-chip">SQL · Python · BI</span>
+      <span class="fact-chip">Supply Chain Analytics</span>
+      <span class="fact-chip">3 Industries</span>
+    </div>
+  </section>
+  <section id="experience">
+    <div class="section-head">
+      <h2>Work Experience</h2>
+      <span class="tag">2018 — Present</span>
+    </div>
+    <div class="experience-timeline">
+      <!-- SMH Logistics -->
+      <article class="timeline-item">
+        <span class="timeline-marker" aria-hidden="true"></span>
+        <span class="timeline-connector" aria-hidden="true"></span>
+        <div class="timeline-content">
+          <h3 class="timeline-company">SMH Logistics LLC</h3>
+          <p class="role-title">Logistics Analyst</p>
+          <p class="role-meta">Auburn Hills, Michigan<span class="sep">|</span>April 2026 — Present</p>
+          <ul class="exp-bullets">
+            <li>Automated WMS order ingestion from email and ASN dispatches using scheduled Python scripts.</li>
+            <li>Analyzed WMS and EDI data using SQL and Power Query to improve daily order throughput.</li>
+            <li>Conducted inventory-variance and cycle-count analysis to improve inventory accuracy.</li>
+            <li>Directed cross-docking and resource-planning activities to reduce freight dwell time and cost-to-serve.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="pill">Extensiv WMS</span><span class="pill">EDI</span><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Power Query</span><span class="pill">Inventory Analytics</span>
+          </div>
+        </div>
+      </article>
+      <!-- Shoe Haven -->
+      <article class="timeline-item">
+        <span class="timeline-marker" aria-hidden="true"></span>
+        <span class="timeline-connector" aria-hidden="true"></span>
+        <div class="timeline-content">
+          <h3 class="timeline-company">Shoe Haven Inc.</h3>
+          <p class="role-title">Business Analyst</p>
+          <p class="role-meta">Detroit, Michigan<span class="sep">|</span>March 2024 — December 2025</p>
+          <ul class="exp-bullets">
+            <li>Designed automated ETL pipelines using SQL and Python on Google Cloud Platform to streamline reporting.</li>
+            <li>Developed a product analytics framework to analyze customer behavior and purchasing trends.</li>
+            <li>Built self-service dashboards using Power BI and Tableau to improve real-time decision-making.</li>
+            <li>Established an A/B testing and experimentation framework to increase campaign ROI and operational efficiency.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">GCP</span><span class="pill">Power BI</span><span class="pill">Tableau</span><span class="pill">A/B Testing</span>
+          </div>
+        </div>
+      </article>
+      <!-- Pathao -->
+      <article class="timeline-item">
+        <span class="timeline-marker" aria-hidden="true"></span>
+        <div class="timeline-content">
+          <h3 class="timeline-company">Pathao Limited</h3>
+          <p class="role-title">Data Analyst</p>
+          <p class="role-meta">Dhaka, Bangladesh<span class="sep">|</span>May 2018 — July 2023</p>
+          <ul class="exp-bullets">
+            <li>Analyzed supply-and-demand marketplace data using MySQL, Tableau, and Looker Studio, supporting market expansion into Nepal and the launch of Pathao Pay.</li>
+            <li>Standardized marketplace KPIs — match rate, completion rate, ETA — through automated GCP ETL pipelines and self-service MicroStrategy dashboards.</li>
+            <li>Developed dynamic-pricing models and unit-economics dashboards to inform pricing strategy and reduce cost per trip.</li>
+            <li>Built rider lifecycle and cohort-analysis frameworks using SQL and BigQuery to improve rider retention.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="pill">Marketplace Analytics</span><span class="pill">BigQuery</span><span class="pill">PostgreSQL</span><span class="pill">Python</span><span class="pill">Tableau</span><span class="pill">Pricing Analytics</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="expertise">
+    <div class="section-head">
+      <h2>Core Expertise</h2>
+      <span class="tag">4 capabilities</span>
+    </div>
+    <div class="card-align">
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Supply Chain Analytics</h3>
+        <div class="pill-group">
+          <span class="pill">Demand Forecasting</span><span class="pill">Inventory Optimization</span><span class="pill">WMS/TMS/ERP</span><span class="pill">EDI</span><span class="pill">Cost-to-Serve Analysis</span><span class="pill">Carrier Performance</span><span class="pill">Inventory Accuracy</span><span class="pill">Cross-Docking</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data &amp; Engineering</h3>
+        <div class="pill-group">
+          <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">BigQuery</span><span class="pill">ETL</span><span class="pill">Data Modeling</span><span class="pill">Power Query</span><span class="pill">Data Warehousing</span><span class="pill">Google Cloud Platform</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Business Intelligence</h3>
+        <div class="pill-group">
+          <span class="pill">Power BI</span><span class="pill">Tableau</span><span class="pill">DAX</span><span class="pill">Dashboard Design</span><span class="pill">Automated Reporting</span><span class="pill">Requirements Gathering</span><span class="pill">Stakeholder Management</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Analytics &amp; Statistics</h3>
+        <div class="pill-group">
+          <span class="pill">Predictive Analytics</span><span class="pill">Time-Series Forecasting</span><span class="pill">Regression Analysis</span><span class="pill">A/B Testing</span><span class="pill">Root Cause Analysis</span><span class="pill">Cohort Analysis</span><span class="pill">Machine Learning</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section id="education">
+    <div class="section-head">
+      <h2>Education &amp; Credentials</h2>
+      <span class="tag">2015 — 2025</span>
+    </div>
+    <div class="card-align">
+    <div class="edu-cred-grid">
+      <div>
+        <div class="edu-cred-col-label">Education</div>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div class="edu-school">Trine University</div>
+            <div class="edu-degree">M.S. in Business Analytics</div>
+            <div class="edu-meta">Indiana, USA · August 2023 — December 2025</div>
+            <div class="gpa-badge">★ GPA 3.95 / 4.00</div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-school">University of Dhaka</div>
+            <div class="edu-degree">B.S. in Statistics</div>
+            <div class="edu-meta">Dhaka, Bangladesh · February 2015 — September 2019</div>
+          </div>
+        </div>
+      </div>
+      <div id="credentials">
+        <div class="edu-cred-col-label">Credentials</div>
+        <div class="cert-grid">
+          <a class="cert-card" href="https://www.iiba.org/certification/" target="_blank" rel="noopener">
+            <div class="cert-icon">CBP</div>
+            <div class="cert-body">
+              <div class="cert-name">Certified Business Professional</div>
+              <div class="cert-org">IIBA</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+          <a class="cert-card" href="https://www.pmi.org/certifications/project-management-pmp" target="_blank" rel="noopener">
+            <div class="cert-icon">PMP</div>
+            <div class="cert-body">
+              <div class="cert-name">Project Management Professional</div>
+              <div class="cert-org">PMI</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+          <a class="cert-card" href="https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/" target="_blank" rel="noopener">
+            <div class="cert-icon">PL-300</div>
+            <div class="cert-body">
+              <div class="cert-name">Power BI Data Analyst Associate</div>
+              <div class="cert-org">Microsoft</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+          <a class="cert-card" href="https://grow.google/certificates/data-analytics/" target="_blank" rel="noopener">
+            <div class="cert-icon">GCP</div>
+            <div class="cert-body">
+              <div class="cert-name">Data Analytics Professional Certificate</div>
+              <div class="cert-org">Google</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+          <a class="cert-card" href="https://www.coursera.org/professional-certificates/ibm-data-analyst" target="_blank" rel="noopener">
+            <div class="cert-icon">IBM</div>
+            <div class="cert-body">
+              <div class="cert-name">Data Analyst Professional Certificate</div>
+              <div class="cert-org">IBM</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section id="leadership">
+    <div class="section-head">
+      <h2>Honors &amp; Leadership</h2>
+      <span class="tag">2017 — Present</span>
+    </div>
+    <div class="card-align">
+    <div class="leadership-split">
+      <div>
+        <div class="subsection-head">
+          <div class="subsection-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg>
+          </div>
+          <h3>Honors</h3>
+        </div>
+        <ul class="honors-list">
+          <li><strong>Student Immersion Experience</strong><span class="divider">|</span>South Bend–Elkhart Regional Partnership<span class="divider">|</span>Spring 2024</li>
+          <li><strong>Student Immersion Experience</strong><span class="divider">|</span>South Bend–Elkhart Regional Partnership<span class="divider">|</span>Spring 2023</li>
+          <li><strong>Chairman's Excellence Award</strong><span class="divider">|</span>University of Dhaka<span class="divider">|</span>2018</li>
+          <li><strong>UGC Scholarship</strong><span class="divider">|</span>University of Dhaka<span class="divider">|</span>2017</li>
+        </ul>
+      </div>
+      <div>
+        <div class="subsection-head">
+          <div class="subsection-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5 4 10l3-3 4.5 4.5"/><path d="M15.5 14.5 20 10l-3-3-4.5 4.5"/><path d="M8.5 14.5c1 1.5 2.2 2.3 3.5 2.3s2.5-.8 3.5-2.3"/></svg>
+          </div>
+          <h3>Leadership</h3>
+        </div>
+        <div class="leadership-grid">
+          <div class="leadership-card">
+            <div class="leadership-role">President</div>
+            <p class="org">Bangladesh Student Association</p>
+            <p>Trine University · 2023 – Present · Indiana, USA</p>
+          </div>
+          <div class="leadership-card">
+            <div class="leadership-role">Co-Founder &amp; Vice President</div>
+            <p class="org">Dhaka College Analytics Club</p>
+            <p>2022 – Present · Dhaka, Bangladesh</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section id="cta" style="border-bottom:none;">
+    <div class="cta-panel">
+      <h2>Let's keep going</h2>
+      <p>See the work behind these numbers, dig into the research, or grab the full résumé.</p>
+      <div class="cta-actions">
+        <a class="btn" href="projects.html">Explore Projects →</a>
+        <a class="btn ghost" href="research.html">View Research →</a>
+        <a class="btn ghost" href="assets/resume.pdf" target="_blank" rel="noopener">Download Resume ↓</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  function layoutTimelineConnectors(){
+    const items = Array.from(document.querySelectorAll('.timeline-item'));
+    items.forEach((item, i) => {
+      const connector = item.querySelector('.timeline-connector');
+      if (!connector) return;
+      const nextItem = items[i + 1];
+      if (!nextItem) { connector.style.height = '0px'; return; }
+      const marker = item.querySelector('.timeline-marker');
+      const nextMarker = nextItem.querySelector('.timeline-marker');
+      const itemRect = item.getBoundingClientRect();
+      const markerRect = marker.getBoundingClientRect();
+      const nextMarkerRect = nextMarker.getBoundingClientRect();
+      const markerCenterY = markerRect.top + markerRect.height / 2;
+      const nextCenterY = nextMarkerRect.top + nextMarkerRect.height / 2;
+      const topOffset = markerCenterY - itemRect.top;
+      const length = nextCenterY - markerCenterY;
+      connector.style.top = topOffset + 'px';
+      connector.style.height = Math.max(0, length) + 'px';
+    });
+  }
+  let connectorResizeTimer;
+  const scheduleConnectorLayout = () => {
+    clearTimeout(connectorResizeTimer);
+    connectorResizeTimer = setTimeout(layoutTimelineConnectors, 60);
+  };
+  window.addEventListener('load', layoutTimelineConnectors);
+  window.addEventListener('resize', scheduleConnectorLayout);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(layoutTimelineConnectors);
+  }
+  layoutTimelineConnectors();
+</script>
+
+<script>
+  const menuToggleBtn = document.getElementById('menuToggleBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggleBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggleBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuToggleBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  const qrOpenBtn = document.getElementById('qrOpenBtn');
+  const qrOverlay = document.getElementById('qrOverlay');
+  const qrCloseBtn = document.getElementById('qrCloseBtn');
+  function openQr() { qrOverlay.classList.add('open'); }
+  function closeQr() { qrOverlay.classList.remove('open'); }
+  qrOpenBtn.addEventListener('click', openQr);
+  qrCloseBtn.addEventListener('click', closeQr);
+  qrOverlay.addEventListener('click', (e) => { if (e.target === qrOverlay) closeQr(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQr(); });
+</script>
+</body>
+</html>

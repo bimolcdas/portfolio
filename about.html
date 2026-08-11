@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Bimol Chandra Das</title>
+<meta name="description" content="Learn more about Bimol Chandra Das — a Data Scientist, Statistician, and Researcher with 5+ years of experience turning data into decisions across logistics, analytics, and BI.">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#121316">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bimol the Analyst">
+<meta property="og:title" content="About — Bimol Chandra Das">
+<meta property="og:description" content="Learn more about Bimol Chandra Das — a Data Scientist, Statistician, and Researcher with 5+ years of experience turning data into decisions across logistics, analytics, and BI.">
+<meta property="og:image" content="https://www.bimoltheanalyst.com/assets/og-image.jpg">
+<meta property="og:url" content="https://www.bimoltheanalyst.com/about.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About — Bimol Chandra Das">
+<meta name="twitter:description" content="Learn more about Bimol Chandra Das — a Data Scientist, Statistician, and Researcher with 5+ years of experience turning data into decisions across logistics, analytics, and BI.">
+<meta name="twitter:image" content="https://www.bimoltheanalyst.com/assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* dark theme — matches the main résumé's palette */
+    --bg: #121316;
+    --card: #1c1e23;
+    --border: #212329;
+    --divider: #282a31;
+
+    --text-primary: #f4f5f6;
+    --text-secondary: #c7cbd4;
+    --text-tertiary: #818691;
+    --role-meta: #c1c4cd;
+
+    --accent: #3ddc84;
+    --accent-marker: #3af5a5;
+    --accent-tint: rgba(61, 220, 132, 0.14);
+
+    --font-serif: 'Source Serif 4', Georgia, serif;
+    --font-sans: 'IBM Plex Sans', -apple-system, "Segoe UI", sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+    --max-width: 1180px;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  /* NOTE: overflow-x:hidden on html/body is intentionally omitted here —
+     any non-visible overflow on an ancestor (even just on the x-axis) silently
+     breaks position:sticky for the nav bar below. All content on this page
+     already respects max-width/box-sizing, so it doesn't need it. */
+  body{
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap{
+    max-width: var(--max-width); margin: 0 auto; padding: 48px 32px 80px;
+    min-height: calc(100vh - 100px);
+    display: flex; align-items: center;
+  }
+
+  /* ===== SHARED SITE NAV ===== */
+  .site-nav-wrap{ position: sticky; top: 20px; z-index: 200; padding: 0 24px; margin-bottom: 8px; }
+  .site-nav{
+    max-width: 1180px; margin: 0 auto; height: 68px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 12px 0 24px;
+    background-color: #1C1E23; border: 1px solid #212329; border-radius: 999px;
+    backdrop-filter: blur(12px);
+  }
+  .site-nav-logo{ display: flex; align-items: center; flex-shrink: 0; }
+  .site-nav-logo img{ height: 26px; width: auto; display: block; }
+  .site-nav-links{ display: flex; align-items: center; gap: 28px; list-style: none; }
+  .site-nav-links a{
+    font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
+    color: #C1C4CD; transition: color .18s ease; white-space: nowrap;
+  }
+  .site-nav-links a:hover, .site-nav-links a.active{ color: #3DDC84; }
+  .site-nav-actions{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .site-icon-btn{
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid #212329; background-color: #17181c; color: #C1C4CD;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .18s ease, color .18s ease, transform .12s ease;
+  }
+  .site-icon-btn:hover{ border-color: #3DDC84; color: #3DDC84; }
+  .site-icon-btn:active{ transform: scale(0.94); }
+  .site-icon-btn svg{ width: 18px; height: 18px; }
+  .site-btn-resume{
+    height: 40px; padding: 0 20px; border-radius: 999px; border: none;
+    background-color: #3DDC84; color: #0B1410; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px; transition: filter .18s ease, transform .12s ease;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+  }
+  .site-btn-resume:hover{ filter: brightness(1.1); }
+  .site-btn-resume:active{ transform: scale(0.97); }
+  .site-menu-toggle{ display: none; }
+  .site-mobile-menu{ display: none; }
+  @media (max-width: 860px){ .site-nav-links{ display: none; } }
+  @media (max-width: 640px){
+    .site-nav-wrap{ padding: 0 14px; top: 14px; }
+    .site-nav{ height: 60px; padding: 0 8px 0 16px; }
+    .site-nav-logo img{ height: 20px; }
+    .site-btn-resume{ padding: 0 14px; font-size: 12px; height: 36px; }
+    .site-icon-btn{ width: 36px; height: 36px; }
+    .site-menu-toggle{ display: flex; }
+    .site-mobile-menu{
+      display: block; max-width: 1180px; margin: 8px auto 0;
+      background-color: #1C1E23; border: 1px solid #212329; border-radius: 18px;
+      overflow: hidden; max-height: 0; transition: max-height .25s ease;
+    }
+    .site-mobile-menu.open{ max-height: 320px; }
+    .site-mobile-menu ul{ list-style: none; padding: 6px 8px; }
+    .site-mobile-menu a{
+      display: block; padding: 12px 14px; font-size: 14px; font-weight: 600;
+      color: #C1C4CD; border-radius: 10px; text-decoration: none;
+    }
+    .site-mobile-menu a:hover{ color: #3DDC84; background-color: #17181c; }
+  }
+
+  .site-btn-resume{ box-shadow: 0 0 0 1px rgba(61,220,132,0.35), 0 2px 10px -2px rgba(61,220,132,0.45); }
+
+  /* very narrow phones — prevent header overflow (QA BUG-006) */
+  @media (max-width: 380px){
+    .site-nav{ gap: 6px; padding: 0 6px 0 12px; }
+    .site-nav-logo img{ height: 18px; }
+    .site-btn-resume{ display: none; }
+  }
+
+  /* ===== SHARED QR MODAL ===== */
+  .site-overlay{
+    position: fixed; inset: 0; z-index: 300;
+    background-color: rgba(6, 7, 8, 0.72); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .site-overlay.open{ opacity: 1; pointer-events: auto; }
+  .site-qr-card{
+    position: relative; width: min(90vw, 400px);
+    background-color: #1C1E23; border: 1px solid #212329; border-radius: 20px;
+    padding: 32px 28px 28px; text-align: center;
+    transform: scale(0.94) translateY(10px); transition: transform .22s ease;
+  }
+  .site-overlay.open .site-qr-card{ transform: scale(1) translateY(0); }
+  .site-qr-close{
+    position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+    border-radius: 50%; border: 1px solid #212329; background: none;
+    color: #C1C4CD; font-size: 16px; display: flex; align-items: center;
+    justify-content: center; transition: border-color .18s ease, color .18s ease;
+  }
+  .site-qr-close:hover{ border-color: #3DDC84; color: #3DDC84; }
+  .site-qr-title{ font-size: 15px; font-weight: 700; letter-spacing: 1.4px; color: #F4F5F6; margin-bottom: 20px; }
+  .site-qr-frame{
+    width: 200px; height: 200px; margin: 0 auto 18px;
+    border: 1px solid #282A31; border-radius: 12px; background-color: #0f1013;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .site-qr-frame img{ width: 100%; height: 100%; }
+  .site-qr-caption{ font-size: 13px; color: #C1C4CD; line-height: 1.5; }
+
+  /* ===== ABOUT PAGE ===== */
+  .about-page{ max-width: 1140px; margin: 0 auto; width: 100%; }
+
+  .about-glass{
+    position: relative;
+    background: #15171b;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 45px 15px;
+    backdrop-filter: blur(3px);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+  }
+  .about-glass::after{
+    content: "";
+    position: absolute; inset: 0; z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(460px circle at 0% 0%, rgba(80,140,255,0.18), transparent 60%),
+      radial-gradient(420px circle at 100% 0%, rgba(58,245,200,0.14), transparent 60%),
+      radial-gradient(460px circle at 0% 100%, rgba(170,100,255,0.14), transparent 60%),
+      radial-gradient(420px circle at 100% 100%, rgba(245,200,70,0.12), transparent 60%);
+  }
+  .about-glass > *{ position: relative; z-index: 1; }
+
+  .about-section-title{
+    font-family: var(--font-sans); font-size: 40px; font-weight: 700;
+    letter-spacing: 0.01em; color: var(--text-primary);
+    text-align: center; text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  /* .about-container */
+  .about-layout{
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    justify-content: center; align-items: flex-start;
+    gap: 20px; margin: 10px;
+  }
+
+  /* left .about-row */
+  .about-photo-col{
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    width: 300px; flex-shrink: 0;
+  }
+  .about-image{
+    width: 300px; height: 300px;
+    border-radius: 16px; border: 1px solid var(--border);
+    object-fit: cover; display: block;
+  }
+  .about-stats-row{ display: flex; justify-content: space-around; gap: 8px; width: 100%; }
+  .about-box{
+    flex: 1;
+    height: 64px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 6px 6px;
+    overflow: hidden;
+  }
+  .about-title{
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: 700; color: var(--text-primary);
+  }
+  .about-subtitle{
+    display: block;
+    font-family: var(--font-sans); font-size: 11px; color: var(--text-tertiary);
+  }
+
+  /* right .about-row */
+  .about-right-col{
+    display: flex; flex-direction: column; align-items: center;
+    width: 683px; max-width: 100%; min-width: 0;
+  }
+
+  .about-description-box{
+    width: 100%;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .about-name{
+    display: block;
+    font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .about-role{ font-size: 13.5px; color: var(--role-meta); margin-bottom: 12px; }
+  .about-description{
+    font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;
+  }
+
+  .about-page-subtitle{
+    font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--text-primary);
+    text-align: center;
+    margin-top: 24px; margin-bottom: 14px;
+  }
+
+  /* .button-container — 2 rows x flex-wrap */
+  .button-container{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .button-container + .button-container{ margin-top: 10px; }
+  .about-btn{
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 46px; padding: 0 24px;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-secondary);
+    font-family: var(--font-serif); font-size: 14px; font-weight: 700; letter-spacing: 0.2px;
+    transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+  }
+  .about-btn:hover{ border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+  .about-btn.solid{
+    background: var(--accent); color: #0B1410; border-color: var(--accent);
+  }
+  .about-btn.solid:hover{ filter: brightness(1.08); color: #0B1410; background: var(--accent); }
+
+  @media (max-width: 900px){
+    .about-glass{ padding: 36px 20px; }
+    .about-right-col{ width: 100%; }
+  }
+  @media (max-width: 640px){
+    .wrap{ padding: 32px 20px; min-height: 0; }
+    .about-photo-col{ width: 100%; max-width: 300px; }
+    .about-description-box{ padding: 18px 18px; }
+    .about-name{ font-size: 20px; }
+    .about-stats-row{ gap: 6px; }
+    .about-box{ height: 58px; }
+    .about-btn{ height: 42px; padding: 0 18px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav-wrap">
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" class="site-nav-logo"><img src="assets/logo.png" alt="Bimol the Analyst"></a>
+    <ul class="site-nav-links">
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="media.html">Media</a></li>
+    </ul>
+    <div class="site-nav-actions">
+      <button class="site-icon-btn" id="qrOpenBtn" aria-haspopup="dialog" aria-controls="qrOverlay" title="Scan to connect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4"/></svg>
+      </button>
+      <a class="site-btn-resume" href="assets/resume.pdf" target="_blank" rel="noopener">RESUME</a>
+      <button class="site-icon-btn site-menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileMenu" title="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="site-mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="site-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="site-qr-card">
+    <button class="site-qr-close" id="qrCloseBtn" aria-label="Close">×</button>
+    <p class="site-qr-title" id="qrTitle">SCAN TO CONNECT</p>
+    <div class="site-qr-frame">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=15-17-19&color=199-203-212&data=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fbimolcdas%2F" alt="QR code to Bimol Chandra Das's LinkedIn profile" loading="lazy">
+    </div>
+    <p class="site-qr-caption">Scan to connect with me on LinkedIn.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="about-page">
+    <div class="about-glass">
+      <h1 class="about-section-title">About Me</h1>
+      <div class="about-layout">
+
+        <div class="about-photo-col">
+          <img class="about-image" src="assets/profile-optimized.jpg" alt="Bimol Chandra Das" width="700" height="874">
+          <div class="about-stats-row">
+            <div class="about-box">
+              <div class="about-title">Publications</div>
+              <span class="about-subtitle">12+ Papers</span>
+            </div>
+            <div class="about-box">
+              <div class="about-title">Citations</div>
+              <span class="about-subtitle">271+ Total</span>
+            </div>
+            <div class="about-box">
+              <div class="about-title">h-Index</div>
+              <span class="about-subtitle">11</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right-col">
+          <div class="about-description-box">
+            <span class="about-name">Bimol Chandra Das</span>
+            <p class="about-role">Data Scientist · Statistician · Researcher</p>
+            <p class="about-description">Data Analyst with 5+ years driving operational and product strategy through analytics, automation, and business intelligence, currently focused on logistics and supply chain performance. Proven track record establishing analytical frameworks, defining KPIs, and delivering automated reporting and AI-enabled solutions using SQL, Python, GCP, and Tableau. Experienced in experiment design and cross-functional partnership with operations, product, and engineering teams to surface insights that reduce cost, improve service levels, and inform strategic decisions.</p>
+          </div>
+
+          <h2 class="about-page-subtitle">Learn More About Me From My:</h2>
+          <div class="button-container">
+            <a class="about-btn" href="research.html">Research</a>
+            <a class="about-btn" href="projects.html">Projects</a>
+            <a class="about-btn solid" href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </div>
+          <div class="button-container">
+            <a class="about-btn" href="experiences.html">Experiences</a>
+            <a class="about-btn" href="services.html">Services</a>
+            <a class="about-btn" href="media.html">Media</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const menuToggleBtn = document.getElementById('menuToggleBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggleBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggleBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuToggleBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  const qrOpenBtn = document.getElementById('qrOpenBtn');
+  const qrOverlay = document.getElementById('qrOverlay');
+  const qrCloseBtn = document.getElementById('qrCloseBtn');
+  function openQr() { qrOverlay.classList.add('open'); }
+  function closeQr() { qrOverlay.classList.remove('open'); }
+  qrOpenBtn.addEventListener('click', openQr);
+  qrCloseBtn.addEventListener('click', closeQr);
+  qrOverlay.addEventListener('click', (e) => { if (e.target === qrOverlay) closeQr(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQr(); });
+</script>
+
+</body>
+</html>

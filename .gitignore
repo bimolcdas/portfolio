@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+ai-companion-backend/.env
+ai-companion-backend/node_modules/
+*.log

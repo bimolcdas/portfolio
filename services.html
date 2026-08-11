@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Bimol Chandra Das</title>
+<meta name="description" content="Data analytics, BI dashboards, ETL pipelines, and database consulting services offered by Bimol Chandra Das to help teams turn data into decisions.">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#121316">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bimol the Analyst">
+<meta property="og:title" content="Services — Bimol Chandra Das">
+<meta property="og:description" content="Data analytics, BI dashboards, ETL pipelines, and database consulting services offered by Bimol Chandra Das to help teams turn data into decisions.">
+<meta property="og:image" content="https://www.bimoltheanalyst.com/assets/og-image.jpg">
+<meta property="og:url" content="https://www.bimoltheanalyst.com/services.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Services — Bimol Chandra Das">
+<meta name="twitter:description" content="Data analytics, BI dashboards, ETL pipelines, and database consulting services offered by Bimol Chandra Das to help teams turn data into decisions.">
+<meta name="twitter:image" content="https://www.bimoltheanalyst.com/assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E16;
+    --bg-soft:#0F1320;
+    --card:#161B28;
+    --card-border:#262C3D;
+    --accent:#5EE39B;
+    --accent-dim:rgba(94,227,155,0.12);
+    --accent-dim-2:rgba(94,227,155,0.28);
+    --text:#F4F6F8;
+    --muted:#98A1B3;
+    --muted-2:#6E7690;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  /* NOTE: overflow-x:hidden on html/body is intentionally omitted here —
+     any non-visible overflow on an ancestor (even just on the x-axis) silently
+     breaks position:sticky for the nav bar below. All content on this page
+     already respects max-width/box-sizing, so it doesn't need it. */
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  .logo img{height:32px; width:auto; border-radius:4px;}
+  .btn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14px;
+    padding:11px 22px;
+    border-radius:8px;
+    border:1.5px solid var(--accent);
+    background:var(--accent);
+    color:#08130D;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 8px 20px -6px var(--accent-dim-2);}
+  .services{padding:56px 0 40px;}
+  .services-head{text-align:center; margin-bottom:36px;}
+  h1{
+    font-family:var(--font-display);
+    font-size:clamp(28px, 3.6vw, 40px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin-bottom:16px;
+  }
+  h1 .accent-word{color:var(--accent);}
+  .services-sub{
+    color:var(--muted);
+    font-size:16px;
+    max-width:60ch;
+    margin:0 auto;
+  }
+  .hero-domains{
+    margin:22px auto 0;
+    max-width:64ch;
+    font-family:var(--font-display);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    color:var(--muted-2);
+  }
+  .hero-domains span{color:var(--accent);}
+
+  /* ===== SERVICES GRID (fixed, no carousel) ===== */
+  .svc-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .svc{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:30px 28px 28px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .svc:hover{border-color:var(--accent-dim-2); transform:translateY(-2px);}
+  .svc.featured{
+    border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent);
+  }
+  .svc-top{display:flex; align-items:center; gap:12px;}
+  .svc-badge{
+    width:38px; height:38px;
+    border-radius:10px;
+    background:var(--accent-dim);
+    color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:12px;
+    flex-shrink:0;
+  }
+  .svc.featured .svc-badge{background:var(--accent); color:#08130D;}
+  .svc-rank{
+    font-family:var(--font-display);
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted-2);
+    letter-spacing:0.03em;
+  }
+  .svc.featured .svc-rank{color:var(--accent);}
+  .svc h3{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:-0.005em;
+    line-height:1.3;
+  }
+  .svc-value{
+    font-size:13.5px;
+    color:#C7CCDA;
+    line-height:1.55;
+  }
+  .svc-bestfor{
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.5;
+    padding-left:12px;
+    border-left:2px solid var(--card-border);
+  }
+  .svc.featured .svc-bestfor{border-left-color:var(--accent);}
+  .svc-bestfor b{color:#C7CCDA; font-weight:600;}
+  .svc-bullets{list-style:none; display:flex; flex-direction:column; gap:7px;}
+  .svc-bullets li{
+    font-size:13px;
+    color:#C7CCDA;
+    padding-left:20px;
+    position:relative;
+    line-height:1.4;
+  }
+  .svc-bullets li::before{
+    content:'✓';
+    position:absolute; left:0; top:0;
+    color:var(--accent);
+    font-weight:600;
+    font-size:12px;
+  }
+  .svc-link{
+    margin-top:auto;
+    padding-top:14px;
+    border-top:1px solid var(--card-border);
+    font-size:13px;
+    font-weight:600;
+    color:var(--accent);
+    display:inline-flex; align-items:center; gap:6px;
+    transition:gap .15s ease;
+  }
+  .svc-link:hover{gap:9px;}
+  @media (max-width:980px){
+    .svc-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:640px){
+    .svc-grid{grid-template-columns:1fr;}
+    .svc{padding:26px 22px;}
+  }
+
+  .cta-band{
+    margin:70px 0 0;
+    background:linear-gradient(135deg, var(--card) 0%, #131826 100%);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:52px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:24px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-band::before{
+    content:'';
+    position:absolute; top:-60px; right:-60px;
+    width:220px; height:220px;
+    background:var(--accent-dim);
+    border-radius:50%;
+    filter:blur(10px);
+  }
+  .cta-text{position:relative; z-index:1; max-width:52ch;}
+  .cta-band h3{
+    font-family:var(--font-display);
+    font-size:26px; font-weight:600; letter-spacing:-0.01em;
+    margin-bottom:10px;
+  }
+  .cta-band p{font-size:14px; color:var(--muted); line-height:1.55;}
+  .cta-band .btn{position:relative; z-index:1;}
+  @media (max-width:760px){
+    .wrap{padding:0 20px;}
+    .cta-band{padding:36px 26px; flex-direction:column; align-items:flex-start;}
+    .cta-band .btn{width:100%; justify-content:center;}
+    .services{padding:32px 0 30px;}
+  }
+
+  /* ===== SHARED SITE NAV ===== */
+  .site-nav-wrap{ position: sticky; top: 20px; z-index: 200; padding: 0 24px; margin-bottom: 8px; }
+  .site-nav{
+    max-width: 1180px; margin: 0 auto; height: 68px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 12px 0 24px;
+    background-color: #1C1E23; border: 1px solid #212329; border-radius: 999px;
+    backdrop-filter: blur(12px);
+  }
+  .site-nav-logo{ display: flex; align-items: center; flex-shrink: 0; }
+  .site-nav-logo img{ height: 26px; width: auto; display: block; }
+  .site-nav-links{ display: flex; align-items: center; gap: 28px; list-style: none; }
+  .site-nav-links a{
+    font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
+    color: #C1C4CD; transition: color .18s ease; white-space: nowrap;
+  }
+  .site-nav-links a:hover, .site-nav-links a.active{ color: #3DDC84; }
+  .site-nav-actions{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .site-icon-btn{
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid #212329; background-color: #17181c; color: #C1C4CD;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .18s ease, color .18s ease, transform .12s ease;
+  }
+  .site-icon-btn:hover{ border-color: #3DDC84; color: #3DDC84; }
+  .site-icon-btn:active{ transform: scale(0.94); }
+  .site-icon-btn svg{ width: 18px; height: 18px; }
+  .site-btn-resume{
+    height: 40px; padding: 0 20px; border-radius: 999px; border: none;
+    background-color: #3DDC84; color: #0B1410; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px; transition: filter .18s ease, transform .12s ease;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+  }
+  .site-btn-resume:hover{ filter: brightness(1.1); }
+  .site-btn-resume:active{ transform: scale(0.97); }
+  .site-menu-toggle{ display: none; }
+  .site-mobile-menu{ display: none; }
+  @media (max-width: 860px){ .site-nav-links{ display: none; } }
+  @media (max-width: 640px){
+    .site-nav-wrap{ padding: 0 14px; top: 14px; }
+    .site-nav{ height: 60px; padding: 0 8px 0 16px; }
+    .site-nav-logo img{ height: 20px; }
+    .site-btn-resume{ padding: 0 14px; font-size: 12px; height: 36px; }
+    .site-icon-btn{ width: 36px; height: 36px; }
+    .site-menu-toggle{ display: flex; }
+    .site-mobile-menu{
+      display: block; max-width: 1180px; margin: 8px auto 0;
+      background-color: #1C1E23; border: 1px solid #212329; border-radius: 18px;
+      overflow: hidden; max-height: 0; transition: max-height .25s ease;
+    }
+    .site-mobile-menu.open{ max-height: 320px; }
+    .site-mobile-menu ul{ list-style: none; padding: 6px 8px; }
+    .site-mobile-menu a{
+      display: block; padding: 12px 14px; font-size: 14px; font-weight: 600;
+      color: #C1C4CD; border-radius: 10px; text-decoration: none;
+    }
+    .site-mobile-menu a:hover{ color: #3DDC84; background-color: #17181c; }
+  }
+
+  .site-btn-resume{ box-shadow: 0 0 0 1px rgba(61,220,132,0.35), 0 2px 10px -2px rgba(61,220,132,0.45); }
+
+  /* very narrow phones — prevent header overflow (QA BUG-006) */
+  @media (max-width: 380px){
+    .site-nav{ gap: 6px; padding: 0 6px 0 12px; }
+    .site-nav-logo img{ height: 18px; }
+    .site-btn-resume{ display: none; }
+  }
+
+  /* ===== SHARED QR MODAL ===== */
+  .site-overlay{
+    position: fixed; inset: 0; z-index: 300;
+    background-color: rgba(6, 7, 8, 0.72); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .site-overlay.open{ opacity: 1; pointer-events: auto; }
+  .site-qr-card{
+    position: relative; width: min(90vw, 400px);
+    background-color: #1C1E23; border: 1px solid #212329; border-radius: 20px;
+    padding: 32px 28px 28px; text-align: center;
+    transform: scale(0.94) translateY(10px); transition: transform .22s ease;
+  }
+  .site-overlay.open .site-qr-card{ transform: scale(1) translateY(0); }
+  .site-qr-close{
+    position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+    border-radius: 50%; border: 1px solid #212329; background: none;
+    color: #C1C4CD; font-size: 16px; display: flex; align-items: center;
+    justify-content: center; transition: border-color .18s ease, color .18s ease;
+  }
+  .site-qr-close:hover{ border-color: #3DDC84; color: #3DDC84; }
+  .site-qr-title{ font-size: 15px; font-weight: 700; letter-spacing: 1.4px; color: #F4F5F6; margin-bottom: 20px; }
+  .site-qr-frame{
+    width: 200px; height: 200px; margin: 0 auto 18px;
+    border: 1px solid #282A31; border-radius: 12px; background-color: #0f1013;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .site-qr-frame img{ width: 100%; height: 100%; }
+  .site-qr-caption{ font-size: 13px; color: #C1C4CD; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header class="site-nav-wrap">
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" class="site-nav-logo"><img src="assets/logo.png" alt="Bimol the Analyst"></a>
+    <ul class="site-nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="media.html">Media</a></li>
+    </ul>
+    <div class="site-nav-actions">
+      <button class="site-icon-btn" id="qrOpenBtn" aria-haspopup="dialog" aria-controls="qrOverlay" title="Scan to connect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4"/></svg>
+      </button>
+      <a class="site-btn-resume" href="assets/resume.pdf" target="_blank" rel="noopener">RESUME</a>
+      <button class="site-icon-btn site-menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileMenu" title="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="site-mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="site-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="site-qr-card">
+    <button class="site-qr-close" id="qrCloseBtn" aria-label="Close">×</button>
+    <p class="site-qr-title" id="qrTitle">SCAN TO CONNECT</p>
+    <div class="site-qr-frame">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=15-17-19&color=199-203-212&data=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fbimolcdas%2F" alt="QR code to Bimol Chandra Das's LinkedIn profile" loading="lazy">
+    </div>
+    <p class="site-qr-caption">Scan to connect with me on LinkedIn.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="services" id="services">
+    <div class="services-head">
+      <h1>Data & Analytics <span class="accent-word">Solutions</span></h1>
+      <p class="services-sub">I turn fragmented operational data into reliable reporting, automated workflows, and better business decisions.</p>
+      <p class="hero-domains"><span>Analytics</span> • <span>BI & Reporting</span> • <span>Data Engineering</span> • <span>Automation</span> • <span>Supply Chain</span> • <span>Advisory</span></p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc featured">
+        <div class="svc-top">
+          <div class="svc-badge">AD</div>
+          <div class="svc-rank">01</div>
+        </div>
+        <h3>Analytics & Decision Support</h3>
+        <p class="svc-value">Turn raw operational data into clear KPIs, forecasts, and decision-ready insight.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Teams that need clearer performance measurement and decision support.</p>
+        <ul class="svc-bullets">
+          <li>KPI and success-metric design</li>
+          <li>Operational and performance analytics</li>
+          <li>Forecasting and statistical analysis</li>
+          <li>Requirements diagnosis and reporting strategy</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Analytics & Decision Support service">Explore Service →</a>
+      </article>
+
+      <article class="svc featured">
+        <div class="svc-top">
+          <div class="svc-badge">BI</div>
+          <div class="svc-rank">02</div>
+        </div>
+        <h3>BI & Executive Reporting</h3>
+        <p class="svc-value">Turn fragmented reporting into reliable, decision-ready dashboards and recurring executive insight.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Teams relying on spreadsheets, disconnected reports, or manual KPI reporting.</p>
+        <ul class="svc-bullets">
+          <li>Executive and operational dashboards</li>
+          <li>Power Query cleaning and transformation</li>
+          <li>Data modeling, relationships, and DAX measures</li>
+          <li>KPI design and performance analysis</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore BI & Executive Reporting service">Explore Service →</a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <div class="svc-badge">DP</div>
+          <div class="svc-rank">03</div>
+        </div>
+        <h3>Data Pipelines & Engineering</h3>
+        <p class="svc-value">Build reliable pipelines and warehouse structures that turn scattered sources into analysis-ready data.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Organizations combining data from multiple systems, files, APIs, and databases.</p>
+        <ul class="svc-bullets">
+          <li>ETL pipeline design and automation</li>
+          <li>API and multi-source data ingestion</li>
+          <li>Warehouse and lakehouse architecture</li>
+          <li>Bronze / Silver / Gold data modeling</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Data Pipelines & Engineering service">Explore Service →</a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <div class="svc-badge">WA</div>
+          <div class="svc-rank">04</div>
+        </div>
+        <h3>Workflow Automation</h3>
+        <p class="svc-value">Automate recurring reporting and data-prep work so your team spends less time on manual tasks.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Teams spending significant time on repetitive reporting or data-preparation tasks.</p>
+        <ul class="svc-bullets">
+          <li>Python-based automation scripts</li>
+          <li>Recurring / scheduled reporting workflows</li>
+          <li>Data processing and cleansing automation</li>
+          <li>System and API integrations</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Workflow Automation service">Explore Service →</a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <div class="svc-badge">SC</div>
+          <div class="svc-rank">05</div>
+        </div>
+        <h3>Supply Chain & Operations Analytics</h3>
+        <p class="svc-value">Turn inventory, logistics, and operations data into throughput and cost-to-serve visibility.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Logistics, distribution, warehousing, inventory, and operations teams.</p>
+        <ul class="svc-bullets">
+          <li>Inventory and logistics analytics</li>
+          <li>WMS / TMS / EDI data integration</li>
+          <li>Cost-to-serve and throughput analysis</li>
+          <li>Operational KPI dashboards</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Supply Chain & Operations Analytics service">Explore Service →</a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <div class="svc-badge">AS</div>
+          <div class="svc-rank">06</div>
+        </div>
+        <h3>Analytics Strategy & Advisory</h3>
+        <p class="svc-value">Define the roadmap, KPIs, and architecture before you invest in tools or dashboards.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Teams deciding what to build, how to measure it, or how to structure analytics capability.</p>
+        <ul class="svc-bullets">
+          <li>Requirements gathering and roadmapping</li>
+          <li>KPI architecture and metric design</li>
+          <li>BI planning and tool evaluation</li>
+          <li>Technical assessment and recommendations</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Analytics Strategy & Advisory service">Explore Service →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band" id="book">
+    <div class="cta-text">
+      <h3>Need help building a more reliable analytics operation?</h3>
+      <p>From data pipelines to decision-ready dashboards, let's design a practical solution around your business needs and existing systems.</p>
+    </div>
+    <a href="https://calendly.com/bimol-das/let-s-talk" target="_blank" rel="noopener" class="btn">Discuss Your Project →</a>
+  </section>
+</main>
+
+<script>
+  const menuToggleBtn = document.getElementById('menuToggleBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggleBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggleBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuToggleBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  const qrOpenBtn = document.getElementById('qrOpenBtn');
+  const qrOverlay = document.getElementById('qrOverlay');
+  const qrCloseBtn = document.getElementById('qrCloseBtn');
+  function openQr() { qrOverlay.classList.add('open'); }
+  function closeQr() { qrOverlay.classList.remove('open'); }
+  qrOpenBtn.addEventListener('click', openQr);
+  qrCloseBtn.addEventListener('click', closeQr);
+  qrOverlay.addEventListener('click', (e) => { if (e.target === qrOverlay) closeQr(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQr(); });
+</script>
+
+</body>
+</html>
