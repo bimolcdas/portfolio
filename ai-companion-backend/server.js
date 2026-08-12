@@ -20,10 +20,10 @@ const clean = (s, max = 1000) => (typeof s === "string" ? s.slice(0, max) : "");
 
 app.get("/api/db-ping", (_req, res) => res.json({ status: "ok" }));
 
-// ONE call: answer + memory + follow-ups together, via AIHubMix's
-// OpenAI-compatible chat completions endpoint (https://aihubmix.com/v1).
-// AIHubMix proxies OpenAI/Claude/Gemini/etc. behind one API key & one
-// request shape, so any AIHUBMIX_MODEL id from https://aihubmix.com/models
+// ONE call: answer + memory + follow-ups together, via OpenRouter's
+// OpenAI-compatible chat completions endpoint (https://openrouter.ai/api/v1).
+// OpenRouter proxies OpenAI/Claude/Gemini/Llama/etc. behind one API key & one
+// request shape, so any OPENROUTER_MODEL id from https://openrouter.ai/models
 // works here without further code changes.
 app.post("/api/ai/chat", async (req, res) => {
   try {
@@ -33,14 +33,16 @@ app.post("/api/ai/chat", async (req, res) => {
     if (!query) return res.status(400).json({ error: "Missing query" });
 
     const model = mode === "quality"
-      ? (process.env.AIHUBMIX_MODEL_QUALITY || "gpt-4o")
-      : (process.env.AIHUBMIX_MODEL_FAST || "gpt-4o-mini");
+      ? (process.env.OPENROUTER_MODEL_QUALITY || "openai/gpt-4o")
+      : (process.env.OPENROUTER_MODEL_FAST || "openai/gpt-4o-mini");
 
-    const r = await fetch("https://aihubmix.com/v1/chat/completions", {
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${process.env.AIHUBMIX_API_KEY}`
+        "Authorization": `Bearer ${process.env.OPENROUTE_API_KEY}`,
+        "HTTP-Referer": "https://bimolcdas.github.io/portfolio/",
+        "X-Title": "Bimol the Analyst — AI Companion"
       },
       body: JSON.stringify({
         model,
@@ -54,7 +56,7 @@ app.post("/api/ai/chat", async (req, res) => {
       })
     });
 
-    if (!r.ok) throw new Error("AIHubMix " + r.status + " " + (await r.text()));
+    if (!r.ok) throw new Error("OpenRouter " + r.status + " " + (await r.text()));
     const data = await r.json();
     const raw = data.choices?.[0]?.message?.content ?? "{}";
 
@@ -73,4 +75,4 @@ app.post("/api/ai/chat", async (req, res) => {
 });
 
 app.listen(process.env.PORT || 3001, () =>
-  console.log("AI Companion (AIHubMix) running on port " + (process.env.PORT || 3001)));
+  console.log("AI Companion (OpenRouter) running on port " + (process.env.PORT || 3001)));
