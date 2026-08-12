@@ -42,7 +42,7 @@ app.post("/api/ai/chat", async (req, res) => {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${process.env.OPENROUTE_API_KEY}`,
         "HTTP-Referer": "https://bimolcdas.github.io/portfolio/",
-        "X-Title": "Bimol the Analyst — AI Companion"
+        "X-Title": "Bimol the Analyst - AI Companion"
       },
       body: JSON.stringify({
         model,
