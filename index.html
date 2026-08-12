@@ -1729,7 +1729,8 @@
 .pg-research .cta-btn.primary{ background: var(--accent-marker); border-color: var(--accent-marker); color: #0B1410; }
 .pg-research .cta-btn.primary:hover{ filter: brightness(1.08); color: #0B1410; }
 @media (max-width: 860px){
-.pg-research .research{ grid-template-columns: 1fr; gap: 40px; }
+.pg-research .research{ grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pg-research .research > *{ min-width: 0; }
 .pg-research .wrap{ padding: 32px 20px; }
 .pg-research .sidebar{ position: static; }
 .pg-research .featured-grid{ grid-template-columns: 1fr; }
@@ -2163,6 +2164,7 @@
     height: 510px;
     perspective: 1400px;
     margin-top: 24px;
+    overflow: hidden;
   }
 .pg-media .slide-container{
     position: relative;
@@ -3915,6 +3917,12 @@
 
   function layout(){
     const total = SLIDES.length;
+    // Scale the coverflow offsets to the actual container width so adjacent
+    // slides never get pushed past the viewport on narrow (mobile) screens —
+    // the container is clipped with overflow:hidden as a safety net too.
+    const containerWidth = container.offsetWidth || 680;
+    const step = Math.min(460, containerWidth * 0.62);
+    const farX = Math.min(640, containerWidth * 0.9);
     slideEls.forEach((el, i) => {
       const offset = relOffset(i, active, total);
       const abs = Math.abs(offset);
@@ -3923,11 +3931,11 @@
       if (abs > 2) {
         el.style.opacity = '0';
         el.style.pointerEvents = 'none';
-        el.style.transform = `translateX(${offset > 0 ? 640 : -640}px) scale(0.7)`;
+        el.style.transform = `translateX(${offset > 0 ? farX : -farX}px) scale(0.7)`;
         return;
       }
 
-      const tx = offset * 460;
+      const tx = offset * step;
       const tz = -abs * 180;
       const rot = offset * -28;
       const scale = 1 - abs * 0.14;
@@ -3949,6 +3957,7 @@
 
   document.getElementById('prevBtn').addEventListener('click', () => goTo(active - 1));
   document.getElementById('nextBtn').addEventListener('click', () => goTo(active + 1));
+  window.addEventListener('resize', layout);
 
   slideEls.forEach((el, i) => {
     el.addEventListener('click', (e) => {
