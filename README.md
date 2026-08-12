@@ -37,10 +37,10 @@ folder's own README.md for full steps). In short:
    subfolder).
 2. On your chosen host, set the **root/start directory** to `ai-companion-backend`, build
    command `npm install`, start command `npm start`.
-3. Add the environment variable `AIHUBMIX_API_KEY` (from https://console.aihubmix.com/token)
-   in the host's dashboard — never commit it. Optionally set `AIHUBMIX_MODEL_FAST` /
-   `AIHUBMIX_MODEL_QUALITY` to any model id from https://aihubmix.com/models (defaults:
-   `gpt-4o-mini` / `gpt-4o`).
+3. Add the environment variable `OPENROUTE_API_KEY` (from https://openrouter.ai/keys)
+   in the host's dashboard — never commit it. Optionally set `OPENROUTER_MODEL_FAST` /
+   `OPENROUTER_MODEL_QUALITY` to any model id from https://openrouter.ai/models (defaults:
+   `openai/gpt-4o-mini` / `openai/gpt-4o`).
 4. Copy the public URL the host gives you (e.g. `https://your-app.onrender.com`).
 
 ## 3. Wire the frontend to the live backend
