@@ -4,6 +4,7 @@ import rateLimit from "express-rate-limit";
 import { CHAT_SYSTEM } from "./prompts.js";
 
 const app = express();
+app.set("trust proxy", 1); // Render sits behind a proxy; needed for express-rate-limit to read the real client IP
 app.use(express.json({ limit: "12kb" }));
 app.use(cors({
   origin: [
