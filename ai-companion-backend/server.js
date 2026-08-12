@@ -7,6 +7,7 @@ const app = express();
 app.use(express.json({ limit: "12kb" }));
 app.use(cors({
   origin: [
+    "https://bimolcdas.github.io",
     "https://www.bimoltheanalyst.com",
     "https://bimoltheanalyst.com",
     "http://localhost:5500", "http://127.0.0.1:5500", "null" // "null" = file:// during local dev
@@ -18,7 +19,11 @@ const clean = (s, max = 1000) => (typeof s === "string" ? s.slice(0, max) : "");
 
 app.get("/api/db-ping", (_req, res) => res.json({ status: "ok" }));
 
-// ONE call: answer + memory + follow-ups together via Gemini JSON mode
+// ONE call: answer + memory + follow-ups together, via AIHubMix's
+// OpenAI-compatible chat completions endpoint (https://aihubmix.com/v1).
+// AIHubMix proxies OpenAI/Claude/Gemini/etc. behind one API key & one
+// request shape, so any AIHUBMIX_MODEL id from https://aihubmix.com/models
+// works here without further code changes.
 app.post("/api/ai/chat", async (req, res) => {
   try {
     const query = clean(req.body?.query);
@@ -26,26 +31,31 @@ app.post("/api/ai/chat", async (req, res) => {
     const mode = req.body?.modelMode === "quality" ? "quality" : "fast";
     if (!query) return res.status(400).json({ error: "Missing query" });
 
-    const model = mode === "quality" ? "gemini-2.0-flash" : "gemini-1.5-flash";
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`;
+    const model = mode === "quality"
+      ? (process.env.AIHUBMIX_MODEL_QUALITY || "gpt-4o")
+      : (process.env.AIHUBMIX_MODEL_FAST || "gpt-4o-mini");
 
-    const r = await fetch(url, {
+    const r = await fetch("https://aihubmix.com/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${process.env.AIHUBMIX_API_KEY}`
+      },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: CHAT_SYSTEM }] },
-        contents: [{ role: "user", parts: [{ text: `Conversation memory: ${memory || "(none)"}\n\nVisitor question: ${query}` }] }],
-        generationConfig: {
-          temperature: 0.6,
-          maxOutputTokens: 600,
-          responseMimeType: "application/json"
-        }
+        model,
+        messages: [
+          { role: "system", content: CHAT_SYSTEM },
+          { role: "user", content: `Conversation memory: ${memory || "(none)"}\n\nVisitor question: ${query}` }
+        ],
+        temperature: 0.6,
+        max_tokens: 600,
+        response_format: { type: "json_object" }
       })
     });
 
-    if (!r.ok) throw new Error("Gemini " + r.status + " " + (await r.text()));
+    if (!r.ok) throw new Error("AIHubMix " + r.status + " " + (await r.text()));
     const data = await r.json();
-    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}";
+    const raw = data.choices?.[0]?.message?.content ?? "{}";
 
     let out;
     try { out = JSON.parse(raw); } catch { out = { answer: raw, memory, followUps: [] }; }
@@ -56,9 +66,10 @@ app.post("/api/ai/chat", async (req, res) => {
       followUps: Array.isArray(out.followUps) ? out.followUps.slice(0, 3) : []
     });
   } catch (e) {
+    console.error(e);
     res.status(500).json({ error: "chat failed" });
   }
 });
 
 app.listen(process.env.PORT || 3001, () =>
-  console.log("AI Companion (Gemini lite) running on port " + (process.env.PORT || 3001)));
+  console.log("AI Companion (AIHubMix) running on port " + (process.env.PORT || 3001)));
