@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #121316;
@@ -693,6 +693,1649 @@
     .nav-logo img { height: 18px; }
     .btn-resume { display: none; }
   }
+  /* ---------- single-page section anchoring ---------- */
+  .hero, .pg{ scroll-margin-top: 110px; }
+  .pg{ padding: 64px 0; }
+
+  /* ---------- scrollspy active nav link ---------- */
+  .nav-links a.active, .mobile-menu a.active{ color: var(--accent); }
+
+.pg-about{
+    
+    --bg: #121316;
+    --card: #1c1e23;
+    --border: #212329;
+    --divider: #282a31;
+
+    --text-primary: #f4f5f6;
+    --text-secondary: #c7cbd4;
+    --text-tertiary: #818691;
+    --role-meta: #c1c4cd;
+
+    --accent: #3ddc84;
+    --accent-marker: #3af5a5;
+    --accent-tint: rgba(61, 220, 132, 0.14);
+
+    --font-serif: "Source Serif 4", Georgia, serif;
+    --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+    --max-width: 1180px;
+  }
+.pg-about *{ box-sizing: border-box; margin:0; padding:0; }
+.pg-about{
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+.pg-about .wrap{
+    max-width: var(--max-width); margin: 0 auto; padding: 48px 32px 80px;
+    min-height: calc(100vh - 100px);
+    display: flex; align-items: center;
+  }
+.pg-about .about-page{ max-width: 1140px; margin: 0 auto; width: 100%; }
+.pg-about .about-glass{
+    position: relative;
+    background: #15171b;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 45px 15px;
+    backdrop-filter: blur(3px);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+  }
+.pg-about .about-glass::after{
+    content: "";
+    position: absolute; inset: 0; z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(460px circle at 0% 0%, rgba(80,140,255,0.18), transparent 60%),
+      radial-gradient(420px circle at 100% 0%, rgba(58,245,200,0.14), transparent 60%),
+      radial-gradient(460px circle at 0% 100%, rgba(170,100,255,0.14), transparent 60%),
+      radial-gradient(420px circle at 100% 100%, rgba(245,200,70,0.12), transparent 60%);
+  }
+.pg-about .about-glass > *{ position: relative; z-index: 1; }
+.pg-about .about-section-title{
+    font-family: var(--font-sans); font-size: 40px; font-weight: 700;
+    letter-spacing: 0.01em; color: var(--text-primary);
+    text-align: center; text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+.pg-about .about-layout{
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    justify-content: center; align-items: flex-start;
+    gap: 20px; margin: 10px;
+  }
+.pg-about .about-photo-col{
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    width: 300px; flex-shrink: 0;
+  }
+.pg-about .about-image{
+    width: 300px; height: 300px;
+    border-radius: 16px; border: 1px solid var(--border);
+    object-fit: cover; display: block;
+  }
+.pg-about .about-stats-row{ display: flex; justify-content: space-around; gap: 8px; width: 100%; }
+.pg-about .about-box{
+    flex: 1;
+    height: 64px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 6px 6px;
+    overflow: hidden;
+  }
+.pg-about .about-title{
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: 700; color: var(--text-primary);
+  }
+.pg-about .about-subtitle{
+    display: block;
+    font-family: var(--font-sans); font-size: 11px; color: var(--text-tertiary);
+  }
+.pg-about .about-right-col{
+    display: flex; flex-direction: column; align-items: center;
+    width: 683px; max-width: 100%; min-width: 0;
+  }
+.pg-about .about-description-box{
+    width: 100%;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px;
+  }
+.pg-about .about-name{
+    display: block;
+    font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+.pg-about .about-role{ font-size: 13.5px; color: var(--role-meta); margin-bottom: 12px; }
+.pg-about .about-description{
+    font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;
+  }
+.pg-about .about-page-subtitle{
+    font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--text-primary);
+    text-align: center;
+    margin-top: 24px; margin-bottom: 14px;
+  }
+.pg-about .button-container{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pg-about .button-container + .button-container{ margin-top: 10px; }
+.pg-about .about-btn{
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 46px; padding: 0 24px;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-secondary);
+    font-family: var(--font-serif); font-size: 14px; font-weight: 700; letter-spacing: 0.2px;
+    transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+  }
+.pg-about .about-btn:hover{ border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+.pg-about .about-btn.solid{
+    background: var(--accent); color: #0B1410; border-color: var(--accent);
+  }
+.pg-about .about-btn.solid:hover{ filter: brightness(1.08); color: #0B1410; background: var(--accent); }
+@media (max-width: 900px){
+.pg-about .about-glass{ padding: 36px 20px; }
+.pg-about .about-right-col{ width: 100%; }
+}
+@media (max-width: 640px){
+.pg-about .wrap{ padding: 32px 20px; min-height: 0; }
+.pg-about .about-photo-col{ width: 100%; max-width: 300px; }
+.pg-about .about-description-box{ padding: 18px 18px; }
+.pg-about .about-name{ font-size: 20px; }
+.pg-about .about-stats-row{ gap: 6px; }
+.pg-about .about-box{ height: 58px; }
+.pg-about .about-btn{ height: 42px; padding: 0 18px; font-size: 13px; }
+}
+
+
+.pg-experiences{
+    --bg: #121316;
+    --bg-elevated: #1a1c20;
+    --card: #1c1e23;
+    --card-hover: #212429;
+    --border: #212329;
+    --divider: #282a31;
+    --text-primary: #f4f5f6;
+    --text-secondary: #c7cbd4; 
+    --text-tertiary: #818691;
+    --role-meta: #c1c4cd;
+    --accent: #3ddc84;
+    --accent-dim: rgba(61, 220, 132, 0.14);
+    --accent-line: rgba(61, 220, 132, 0.35);
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "IBM Plex Sans", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+    --radius: 16px;
+    --max-width: 1180px;
+  }
+.pg-experiences *{ box-sizing: border-box; margin:0; padding:0; }
+@media (prefers-reduced-motion: reduce){
+.pg-experiences *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+.pg-experiences{
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+.pg-experiences a{ color: inherit; text-decoration: none; }
+.pg-experiences ::selection{ background: var(--accent-dim); color: var(--accent); }
+.pg-experiences :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+.pg-experiences .wrap{
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+.pg-experiences .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--accent);
+    color: var(--bg);
+    background: var(--accent);
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    white-space: nowrap;
+  }
+.pg-experiences .btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 24px rgba(61,220,132,0.25); }
+.pg-experiences .btn:active{ transform: translateY(0); }
+.pg-experiences .btn.ghost{
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+.pg-experiences .btn.ghost:hover{ border-color: var(--accent); color: var(--accent); box-shadow:none; }
+.pg-experiences{
+    --gutter: 48px;         
+    --gutter-tablet: 40px;
+    --gutter-mobile: 32px;
+    --gutter-gap: 16px;     
+  }
+.pg-experiences .card-align{
+    padding-left: calc(var(--gutter) + var(--gutter-gap));
+    box-sizing: border-box;
+  }
+.pg-experiences .exp-hero{
+    padding-top: 48px;
+    padding-bottom: 36px;
+    text-align: center;
+  }
+.pg-experiences .hero-title{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 52px);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+.pg-experiences .hero-sub{
+    max-width: 620px;
+    margin: 14px auto 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+.pg-experiences .hero-facts{
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin: 22px 0 0;
+  }
+.pg-experiences .fact-chip{
+    font-family: var(--font-mono);
+    font-size: 12.5px; font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+  }
+.pg-experiences section{
+    padding: 56px 0;
+    scroll-margin-top: 100px;
+    border-bottom: 1px solid var(--divider);
+  }
+.pg-experiences section:last-of-type{ border-bottom: none; }
+.pg-experiences #experience{ padding-top: 8px; }
+.pg-experiences .section-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+.pg-experiences #experience .section-head{ margin-bottom: 28px; }
+.pg-experiences .section-head h2{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 2.6vw, 32px);
+    color: var(--text-primary);
+  }
+.pg-experiences .section-head .tag{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+.pg-experiences{
+    --marker-size: 16px;
+    --marker-size-mobile: 13px;
+    --line-color: #5a616c;
+    --marker-color: #3af5a5;
+  }
+.pg-experiences .experience-timeline{
+    position: relative;
+  }
+.pg-experiences .timeline-item{
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--gutter) minmax(0, 1fr);
+    column-gap: var(--gutter-gap);
+    margin-bottom: 32px;
+  }
+.pg-experiences .timeline-item:last-child{ margin-bottom: 0; }
+.pg-experiences .timeline-marker{
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: start;
+    margin-top: 6px;
+    width: var(--marker-size);
+    height: var(--marker-size);
+    border-radius: 50%;
+    background: var(--marker-color);
+    border: 2px solid var(--bg);
+    z-index: 3;
+    pointer-events: none;
+  }
+.pg-experiences .timeline-connector{
+    position: absolute;
+    left: calc(var(--gutter) / 2 - 1px);
+    width: 2px;
+    background: var(--line-color);
+    z-index: 1;
+    pointer-events: none;
+  }
+.pg-experiences .timeline-content{
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 32px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+.pg-experiences .timeline-content:hover{ border-color: var(--accent-line); background: var(--card-hover); }
+.pg-experiences .timeline-company{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+.pg-experiences .role-title{
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16.5px;
+    color: var(--text-primary);
+  }
+.pg-experiences .role-meta{
+    margin-top: 5px;
+    font-size: 13.5px;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+  }
+.pg-experiences .role-meta .sep{ color: var(--text-tertiary); margin: 0 8px; }
+.pg-experiences .exp-bullets{
+    margin-top: 16px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+.pg-experiences .exp-bullets li{
+    position: relative;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+.pg-experiences .exp-bullets li::before{
+    content:"";
+    position: absolute;
+    left: 0; top: 9px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .8;
+  }
+.pg-experiences .exp-bullets strong{ color: var(--accent); font-weight: 600; }
+.pg-experiences .tag-row{
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+.pg-experiences .pill{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+.pg-experiences .skills-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+.pg-experiences .skill-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px 22px;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+.pg-experiences .skill-card:hover{ border-color: var(--accent-line); background: var(--card-hover); transform: translateY(-1px); }
+.pg-experiences .skill-card h3{
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+  }
+.pg-experiences .skill-card h3::before{
+    content:"";
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+.pg-experiences .pill-group{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+.pg-experiences .pill-group .pill:hover{ border-color: var(--accent-line); color: var(--text-primary); }
+.pg-experiences .edu-cred-grid{
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+    gap: 28px;
+    align-items: start;
+  }
+.pg-experiences .edu-cred-col-label{
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+.pg-experiences .edu-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+.pg-experiences .edu-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+.pg-experiences .edu-degree{
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 4px;
+    color: var(--text-primary);
+  }
+.pg-experiences .edu-school{
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 500;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: 12.5px;
+  }
+.pg-experiences .edu-meta{
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--text-tertiary);
+  }
+.pg-experiences .gpa-badge{
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-line);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+.pg-experiences .cert-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+.pg-experiences .cert-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+    cursor: pointer;
+  }
+.pg-experiences .cert-card:hover{ border-color: var(--accent-line); background: var(--card-hover); transform: translateY(-1px); }
+.pg-experiences .cert-icon{
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+.pg-experiences .cert-body{ flex: 1 1 auto; min-width: 0; }
+.pg-experiences .cert-name{ font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--text-primary); }
+.pg-experiences .cert-org{
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+  }
+.pg-experiences .cert-link{
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+.pg-experiences .leadership-split{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+.pg-experiences .subsection-head{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+.pg-experiences .subsection-icon{
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent-line);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+.pg-experiences .subsection-icon svg{ width: 17px; height: 17px; }
+.pg-experiences .subsection-head h3{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text-primary);
+  }
+.pg-experiences .honors-list{
+    position: relative;
+    list-style: none;
+    padding-left: 26px;
+  }
+.pg-experiences .honors-list::before{
+    content:"";
+    position: absolute;
+    left: 4px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line-color);
+  }
+.pg-experiences .honors-list li{
+    position: relative;
+    padding: 8px 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+.pg-experiences .honors-list li::before{
+    content:"";
+    position: absolute;
+    left: -26px; top: 14px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+.pg-experiences .honors-list li strong{ color: var(--text-primary); font-weight: 600; }
+.pg-experiences .honors-list .divider{ color: var(--text-tertiary); margin: 0 4px; }
+.pg-experiences .leadership-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+.pg-experiences .leadership-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+.pg-experiences .leadership-card:hover{ border-color: var(--accent-line); background: var(--card-hover); transform: translateY(-1px); }
+.pg-experiences .leadership-role{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+  }
+.pg-experiences .leadership-card p{
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+.pg-experiences .leadership-card p.org{ color: var(--text-primary); font-weight: 500; }
+.pg-experiences .cta-panel{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    text-align: center;
+  }
+.pg-experiences .cta-panel h2{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(22px, 2.4vw, 28px);
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+.pg-experiences .cta-panel p{
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto 26px;
+  }
+.pg-experiences .cta-actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+@media (max-width: 768px){
+.pg-experiences{ --gutter: var(--gutter-mobile); }
+.pg-experiences .wrap{ padding-left: 20px; padding-right: 20px; }
+.pg-experiences{ font-size: 16px; }
+.pg-experiences section{ padding: 40px 0; }
+.pg-experiences .exp-hero{ padding-top: 32px; padding-bottom: 24px; }
+.pg-experiences .hero-facts{ margin: 18px 0 0; }
+.pg-experiences #experience{ padding-top: 8px; }
+.pg-experiences #experience .section-head{ margin-bottom: 20px; }
+.pg-experiences .card-align{ padding-left: calc(var(--gutter-mobile) + var(--gutter-gap)); }
+.pg-experiences .timeline-item{
+      grid-template-columns: var(--gutter-mobile) minmax(0, 1fr);
+    }
+.pg-experiences .timeline-item{ margin-bottom: 24px; }
+.pg-experiences .timeline-marker{
+      width: var(--marker-size-mobile);
+      height: var(--marker-size-mobile);
+    }
+.pg-experiences .timeline-connector{ left: calc(var(--gutter-mobile) / 2 - 1px); }
+.pg-experiences .timeline-content{ padding: 24px 20px; }
+.pg-experiences .skills-grid{ grid-template-columns: 1fr; }
+.pg-experiences .edu-cred-grid{ grid-template-columns: 1fr; gap: 28px; }
+.pg-experiences .edu-grid, .pg-experiences .cert-grid{ grid-template-columns: 1fr; }
+.pg-experiences .leadership-split{ grid-template-columns: 1fr; gap: 28px; }
+.pg-experiences .cta-panel{ padding: 28px 22px; }
+.pg-experiences .cta-actions{ flex-direction: column; align-items: stretch; }
+.pg-experiences .btn.full-width-mobile{ width: 100%; justify-content: center; }
+}
+@media (min-width: 769px) and (max-width: 1024px){
+.pg-experiences{ --gutter: var(--gutter-tablet); }
+.pg-experiences .wrap{ padding-left: 24px; padding-right: 24px; }
+}
+
+
+.pg-research{
+    
+    --bg: #121316;
+    --card: #1c1e23;
+    --border: #212329;
+    --divider: #282a31;
+
+    --text-primary: #f4f5f6;   
+    --text-secondary: #c7cbd4; 
+    --text-tertiary: #818691;  
+    --role-meta: #c1c4cd;      
+
+    --accent: #3ddc84;         
+    --accent-marker: #3af5a5;  
+    --accent-tint: rgba(61, 220, 132, 0.14);
+
+    --font-serif: "Source Serif 4", Georgia, serif;
+    --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+    --max-width: 1180px;
+  }
+.pg-research *{ box-sizing: border-box; margin:0; padding:0; }
+.pg-research{
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+.pg-research .wrap{ max-width: var(--max-width); margin: 0 auto; padding: 48px 32px; }
+.pg-research .research-hero{ padding-bottom: 36px; margin-bottom: 40px; border-bottom: 1px solid var(--divider); }
+.pg-research .research-hero h1{
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(28px, 3.6vw, 38px);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+.pg-research .hero-sub{
+    margin-top: 12px;
+    max-width: 720px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+.pg-research .hero-disciplines{
+    margin-top: 18px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+.pg-research .discipline-chip{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+.pg-research .hero-stats{
+    margin-top: 22px;
+    display: flex; flex-wrap: wrap; align-items: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+.pg-research .hero-stats .count{ color: var(--accent); font-weight: 600; }
+.pg-research .hero-stats .stat-sep{ margin: 0 12px; color: var(--border); }
+.pg-research .hero-links{ margin-top: 18px; display: flex; flex-wrap: wrap; gap: 22px; }
+.pg-research .hero-links a{
+    font-family: var(--font-mono);
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em;
+    color: var(--text-secondary);
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: color .15s ease;
+  }
+.pg-research .hero-links a:hover{ color: var(--accent); }
+.pg-research .featured{ margin-bottom: 48px; }
+.pg-research .featured-label{
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-tertiary);
+    margin-bottom: 16px;
+  }
+.pg-research .featured-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+.pg-research .featured-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .2s ease, transform .15s ease;
+  }
+.pg-research .featured-card:hover{ border-color: var(--accent-marker); transform: translateY(-2px); }
+.pg-research .featured-topic{
+    font-family: var(--font-mono);
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 10px;
+  }
+.pg-research .featured-title{
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.38;
+    color: var(--text-primary);
+    flex: 1 1 auto;
+  }
+.pg-research .featured-meta{ margin-top: 12px; font-size: 12.5px; color: var(--text-tertiary); }
+.pg-research .featured-link{
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 600;
+    color: var(--accent);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+.pg-research .research{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: start;
+  }
+.pg-research .tabs{
+    display: flex;
+    gap: 32px;
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 8px;
+  }
+.pg-research .tab{
+    position: relative;
+    padding-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+.pg-research .tab:hover{ color: var(--text-primary); }
+.pg-research .tab:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.pg-research .tab sup{
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-weight: 400;
+  }
+.pg-research .tab.active{ color: var(--text-primary); }
+.pg-research .tab.active::after{
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: var(--accent-marker);
+  }
+.pg-research .pub-list{ list-style: none; }
+.pg-research .pub-item{
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--divider);
+  }
+.pg-research .pub-item:last-child{ border-bottom: none; }
+.pg-research .pub-year{
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--text-tertiary);
+    padding-top: 3px;
+  }
+.pg-research .pub-title{
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+.pg-research .pub-venue{
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--role-meta);
+  }
+.pg-research .pub-actions{
+    margin-top: 12px;
+  }
+.pg-research .pub-actions a, .pg-research .pub-actions button{
+    font-family: var(--font-sans);
+    font-size: 14px; font-weight: 700;
+    color: var(--accent);
+    background: none; border: none; padding: 0;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+.pg-research .pub-actions a:hover, .pg-research .pub-actions button:hover{ text-decoration: underline; }
+.pg-research .panel[hidden]{ display: none; }
+.pg-research .sidebar{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    position: sticky;
+    top: 96px;
+  }
+.pg-research .side-section{
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--divider);
+  }
+.pg-research .side-section:last-child{ border-bottom: none; }
+.pg-research .side-label{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 16px;
+  }
+.pg-research .side-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+.pg-research .side-row:last-child{ margin-bottom: 0; }
+.pg-research .side-row-label{
+    font-size: 14px;
+    color: var(--role-meta);
+  }
+.pg-research .side-row-value{
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--text-primary);
+    line-height: 1;
+    white-space: nowrap;
+  }
+.pg-research .side-row-value.text{
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    text-align: right;
+    line-height: 1.4;
+    white-space: normal;
+    max-width: 200px;
+    color: var(--text-primary);
+  }
+.pg-research .impact-updated{
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+  }
+.pg-research .profile-links{ display: flex; flex-direction: column; gap: 12px; }
+.pg-research .profile-links a{
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13.5px; color: var(--text-primary);
+    transition: color .15s ease;
+  }
+.pg-research .profile-links a:hover{ color: var(--accent); }
+.pg-research .profile-links a .arrow{ color: var(--text-tertiary); font-family: var(--font-mono); font-size: 12px; }
+.pg-research .editorial-entry{ margin-bottom: 16px; }
+.pg-research .editorial-entry:last-child{ margin-bottom: 0; }
+.pg-research .editorial-role{ font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+.pg-research .editorial-journal{ margin-top: 3px; font-size: 12.5px; color: var(--text-tertiary); line-height: 1.4; }
+.pg-research .book-card, .pg-research .ip-card{
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--divider);
+  }
+.pg-research .book-card:last-child, .pg-research .ip-card:last-child{ border-bottom: none; }
+.pg-research .book-type, .pg-research .ip-type{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    padding-top: 3px;
+  }
+.pg-research .book-title, .pg-research .ip-title{
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+.pg-research .book-meta, .pg-research .ip-meta{
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--role-meta);
+  }
+.pg-research .ip-field-row{
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px 20px;
+  }
+.pg-research .ip-field-label{
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    margin-bottom: 2px;
+  }
+.pg-research .ip-field-value{ font-size: 13px; color: var(--text-primary); }
+.pg-research .research-cta{
+    margin-top: 56px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px 40px;
+    text-align: center;
+  }
+.pg-research .research-cta h2{
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(20px, 2.2vw, 26px);
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+.pg-research .research-cta p{
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto 24px;
+  }
+.pg-research .cta-actions{ display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pg-research .cta-btn{
+    font-family: var(--font-mono);
+    font-size: 12.5px; font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+.pg-research .cta-btn:hover{ border-color: var(--accent); color: var(--accent); }
+.pg-research .cta-btn.primary{ background: var(--accent-marker); border-color: var(--accent-marker); color: #0B1410; }
+.pg-research .cta-btn.primary:hover{ filter: brightness(1.08); color: #0B1410; }
+@media (max-width: 860px){
+.pg-research .research{ grid-template-columns: 1fr; gap: 40px; }
+.pg-research .wrap{ padding: 32px 20px; }
+.pg-research .sidebar{ position: static; }
+.pg-research .featured-grid{ grid-template-columns: 1fr; }
+.pg-research .tabs{ overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pg-research .pub-item{ grid-template-columns: 1fr; gap: 6px; }
+.pg-research .pub-year{ padding-top: 0; font-family: var(--font-mono); font-size: 12.5px; }
+.pg-research .pub-title{ font-size: 17px; }
+.pg-research .book-card, .pg-research .ip-card{ grid-template-columns: 1fr; gap: 6px; }
+.pg-research .research-cta{ padding: 28px 22px; }
+.pg-research .cta-actions{ flex-direction: column; align-items: stretch; }
+}
+
+
+.pg-projects{
+    
+    --bg: #121316;
+    --card: #1c1e23;
+    --border: #212329;
+    --divider: #282a31;
+
+    --text-primary: #f4f5f6;
+    --text-secondary: #c7cbd4;
+    --text-tertiary: #818691;
+    --role-meta: #c1c4cd;
+
+    --accent: #3ddc84;
+    --accent-marker: #3af5a5;
+    --accent-tint: rgba(61, 220, 132, 0.14);
+
+    --font-serif: "Source Serif 4", Georgia, serif;
+    --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+    --max-width: 1180px;
+  }
+.pg-projects *{ box-sizing: border-box; margin:0; padding:0; }
+.pg-projects{
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+.pg-projects .wrap{ max-width: var(--max-width); margin: 0 auto; padding: 48px 32px 80px; }
+.pg-projects{
+    --stack-base: 160.5px;
+    --stack-step: 39.5px;
+    --stack-shrink: 0.00625;
+  }
+.pg-projects .projects-page{ max-width: 1180px; margin: 0 auto; }
+.pg-projects .project-section-title-wrap{ display: flex; justify-content: center; margin: 20px 0 48px; }
+.pg-projects .project-section-title{
+    font-family: var(--font-sans);
+    font-size: 18px; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 16px 44px;
+    border-radius: 999px;
+  }
+.pg-projects .project-stack{ position: relative; padding-bottom: 72px; }
+.pg-projects .project-stack-item{
+    position: sticky;
+    padding-bottom: 32px;
+  }
+.pg-projects .project-card{
+    position: relative;
+    max-width: 1121px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    transform-origin: top center;
+    transition: transform .3s ease-out, box-shadow .3s ease-out, opacity .3s ease-out;
+    padding: 40px;
+    overflow: hidden;
+  }
+.pg-projects .project-card::before{
+    content: "";
+    position: absolute; inset: 0; z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+.pg-projects .project-card.tint-1::before{ background-image: radial-gradient(circle at 8% 0%, rgba(76,130,220,0.20), transparent 55%); }
+.pg-projects .project-card.tint-2::before{ background-image: radial-gradient(circle at 8% 0%, rgba(160,90,220,0.20), transparent 55%); }
+.pg-projects .project-card.tint-3::before{ background-image: radial-gradient(circle at 8% 0%, rgba(150,60,90,0.20), transparent 55%); }
+.pg-projects .project-card.tint-4::before{ background-image: radial-gradient(circle at 8% 0%, rgba(61,220,132,0.16), transparent 55%); }
+.pg-projects .project-card.tint-5::before{ background-image: radial-gradient(circle at 8% 0%, rgba(220,160,60,0.18), transparent 55%); }
+.pg-projects .project-card.tint-6::before{ background-image: radial-gradient(circle at 8% 0%, rgba(60,160,220,0.18), transparent 55%); }
+.pg-projects .project-card.tint-7::before{ background-image: radial-gradient(circle at 8% 0%, rgba(220,90,140,0.18), transparent 55%); }
+.pg-projects .project-card.tint-8::before{ background-image: radial-gradient(circle at 8% 0%, rgba(120,140,220,0.18), transparent 55%); }
+.pg-projects .project-card.tint-9::before{ background-image: radial-gradient(circle at 8% 0%, rgba(200,150,80,0.18), transparent 55%); }
+.pg-projects .project-card.tint-10::before{ background-image: radial-gradient(circle at 8% 0%, rgba(90,190,190,0.18), transparent 55%); }
+.pg-projects .project-card-grid{
+    position: relative; z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+.pg-projects .project-card-text{
+    flex: 1 1 612px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+.pg-projects .project-card-image{
+    position: relative;
+    flex: 0 0 429px;
+    width: 429px;
+    height: 241px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background-color: #171a20;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+.pg-projects .project-like-btn{
+    position: absolute; top: 20px; right: 20px; z-index: 6;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    transition: border-color .18s ease, color .18s ease, transform .12s ease;
+  }
+.pg-projects .project-like-btn:hover{ border-color: var(--accent); color: var(--accent); }
+.pg-projects .project-like-btn:active{ transform: scale(0.94); }
+.pg-projects .project-like-btn.liked{ color: var(--accent); border-color: var(--accent); background: var(--accent-tint); }
+.pg-projects .project-like-btn svg{ width: 14px; height: 14px; flex-shrink: 0; }
+.pg-projects .project-like-btn.liked svg{ fill: var(--accent); stroke: var(--accent); }
+.pg-projects .project-likes-count{
+    position: absolute; bottom: 14px; right: 20px; z-index: 3;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--text-tertiary);
+  }
+.pg-projects .project-card-kicker{
+    font-size: 14px; color: var(--role-meta);
+    margin-bottom: 16px;
+  }
+.pg-projects .project-card-title{
+    display: block;
+    font-family: var(--font-sans); font-size: 28px; font-weight: 700; line-height: 1.25;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, var(--accent-marker), var(--accent) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+.pg-projects .project-card-divider{ border: none; border-top: 1px solid var(--divider); margin-bottom: 18px; max-width: 320px; }
+.pg-projects .project-card-tagline{ font-size: 17.6px; font-weight: 500; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
+.pg-projects .project-card-tags{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.pg-projects .project-card-tag{
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--role-meta);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+.pg-projects .project-card-cta{
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 138px; height: 48px;
+    background: var(--text-primary); color: var(--bg);
+    font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+    padding: 0 24px;
+    border-radius: 999px;
+    transition: filter .18s ease, transform .12s ease;
+  }
+.pg-projects .project-card-cta:hover{ filter: brightness(0.92); }
+.pg-projects .project-card-cta:active{ transform: scale(0.97); }
+@media (max-width: 780px){
+.pg-projects .project-card{ padding: 28px 24px; }
+.pg-projects .project-card-grid{ flex-direction: column-reverse; gap: 24px; }
+.pg-projects .project-card-text{ flex: 1 1 auto; }
+.pg-projects .project-card-image{ flex: 0 0 auto; width: 100%; height: 200px; }
+.pg-projects .like-btn-top{ top: 16px; right: 16px; }
+}
+@media (max-width: 640px){
+.pg-projects{ --stack-base: 92px; --stack-step: 26px; }
+.pg-projects .wrap{ padding: 32px 20px; }
+.pg-projects .project-card-title{ font-size: 22px; }
+}
+
+
+.pg-services{
+    --bg:#0B0E16;
+    --bg-soft:#0F1320;
+    --card:#161B28;
+    --card-border:#262C3D;
+    --accent:#5EE39B;
+    --accent-dim:rgba(94,227,155,0.12);
+    --accent-dim-2:rgba(94,227,155,0.28);
+    --text:#F4F6F8;
+    --muted:#98A1B3;
+    --muted-2:#6E7690;
+    --font-display:"Space Grotesk", sans-serif;
+    --font-body:"Inter", sans-serif;
+  }
+.pg-services *{box-sizing:border-box; margin:0; padding:0;}
+.pg-services{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+.pg-services a{color:inherit; text-decoration:none;}
+.pg-services img{max-width:100%; display:block;}
+.pg-services .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+.pg-services .logo img{height:32px; width:auto; border-radius:4px;}
+.pg-services .btn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14px;
+    padding:11px 22px;
+    border-radius:8px;
+    border:1.5px solid var(--accent);
+    background:var(--accent);
+    color:#08130D;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+.pg-services .btn:hover{transform:translateY(-2px); box-shadow:0 8px 20px -6px var(--accent-dim-2);}
+.pg-services .services{padding:56px 0 40px;}
+.pg-services .services-head{text-align:center; margin-bottom:36px;}
+.pg-services h1{
+    font-family:var(--font-display);
+    font-size:clamp(28px, 3.6vw, 40px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin-bottom:16px;
+  }
+.pg-services h1 .accent-word{color:var(--accent);}
+.pg-services .services-sub{
+    color:var(--muted);
+    font-size:16px;
+    max-width:60ch;
+    margin:0 auto;
+  }
+.pg-services .hero-domains{
+    margin:22px auto 0;
+    max-width:64ch;
+    font-family:var(--font-display);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    color:var(--muted-2);
+  }
+.pg-services .hero-domains span{color:var(--accent);}
+.pg-services .svc-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+.pg-services .svc{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:30px 28px 28px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+.pg-services .svc:hover{border-color:var(--accent-dim-2); transform:translateY(-2px);}
+.pg-services .svc.featured{
+    border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent);
+  }
+.pg-services .svc-top{display:flex; align-items:center; gap:12px;}
+.pg-services .svc-badge{
+    width:38px; height:38px;
+    border-radius:10px;
+    background:var(--accent-dim);
+    color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:12px;
+    flex-shrink:0;
+  }
+.pg-services .svc.featured .svc-badge{background:var(--accent); color:#08130D;}
+.pg-services .svc-rank{
+    font-family:var(--font-display);
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted-2);
+    letter-spacing:0.03em;
+  }
+.pg-services .svc.featured .svc-rank{color:var(--accent);}
+.pg-services .svc h3{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:-0.005em;
+    line-height:1.3;
+  }
+.pg-services .svc-value{
+    font-size:13.5px;
+    color:#C7CCDA;
+    line-height:1.55;
+  }
+.pg-services .svc-bestfor{
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.5;
+    padding-left:12px;
+    border-left:2px solid var(--card-border);
+  }
+.pg-services .svc.featured .svc-bestfor{border-left-color:var(--accent);}
+.pg-services .svc-bestfor b{color:#C7CCDA; font-weight:600;}
+.pg-services .svc-bullets{list-style:none; display:flex; flex-direction:column; gap:7px;}
+.pg-services .svc-bullets li{
+    font-size:13px;
+    color:#C7CCDA;
+    padding-left:20px;
+    position:relative;
+    line-height:1.4;
+  }
+.pg-services .svc-bullets li::before{
+    content:"✓";
+    position:absolute; left:0; top:0;
+    color:var(--accent);
+    font-weight:600;
+    font-size:12px;
+  }
+.pg-services .svc-link{
+    margin-top:auto;
+    padding-top:14px;
+    border-top:1px solid var(--card-border);
+    font-size:13px;
+    font-weight:600;
+    color:var(--accent);
+    display:inline-flex; align-items:center; gap:6px;
+    transition:gap .15s ease;
+  }
+.pg-services .svc-link:hover{gap:9px;}
+@media (max-width:980px){
+.pg-services .svc-grid{grid-template-columns:repeat(2, 1fr);}
+}
+@media (max-width:640px){
+.pg-services .svc-grid{grid-template-columns:1fr;}
+.pg-services .svc{padding:26px 22px;}
+}
+.pg-services .cta-band{
+    margin:70px 0 0;
+    background:linear-gradient(135deg, var(--card) 0%, #131826 100%);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:52px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:24px;
+    position:relative;
+    overflow:hidden;
+  }
+.pg-services .cta-band::before{
+    content:"";
+    position:absolute; top:-60px; right:-60px;
+    width:220px; height:220px;
+    background:var(--accent-dim);
+    border-radius:50%;
+    filter:blur(10px);
+  }
+.pg-services .cta-text{position:relative; z-index:1; max-width:52ch;}
+.pg-services .cta-band h3{
+    font-family:var(--font-display);
+    font-size:26px; font-weight:600; letter-spacing:-0.01em;
+    margin-bottom:10px;
+  }
+.pg-services .cta-band p{font-size:14px; color:var(--muted); line-height:1.55;}
+.pg-services .cta-band .btn{position:relative; z-index:1;}
+@media (max-width:760px){
+.pg-services .wrap{padding:0 20px;}
+.pg-services .cta-band{padding:36px 26px; flex-direction:column; align-items:flex-start;}
+.pg-services .cta-band .btn{width:100%; justify-content:center;}
+.pg-services .services{padding:32px 0 30px;}
+}
+
+
+.pg-media{
+    
+    --bg: #121316;
+    --card: #1c1e23;
+    --border: #212329;
+    --divider: #282a31;
+
+    --text-primary: #f4f5f6;
+    --text-secondary: #c7cbd4;
+    --text-tertiary: #818691;
+    --role-meta: #c1c4cd;
+
+    --accent: #3ddc84;
+    --accent-marker: #3af5a5;
+    --accent-tint: rgba(61, 220, 132, 0.14);
+
+    --font-serif: "Source Serif 4", Georgia, serif;
+    --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+    --max-width: 1180px;
+  }
+.pg-media *{ box-sizing: border-box; margin:0; padding:0; }
+.pg-media{
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+.pg-media .wrap{ max-width: var(--max-width); margin: 0 auto; padding: 48px 32px 80px; }
+.pg-media .media-head{ text-align: center; margin-bottom: 36px; }
+.pg-media .media-head h1{
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+.pg-media .media-head h1 .accent-word{ color: var(--accent); }
+.pg-media .career-tab-page{ max-width: 1180px; margin: 0 auto; }
+.pg-media .career-tabs-slider{
+    position: relative;
+    height: 510px;
+    perspective: 1400px;
+    margin-top: 24px;
+  }
+.pg-media .slide-container{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+.pg-media .slide{
+    position: absolute;
+    top: 0; left: 50%;
+    width: 680px;
+    height: 100%;
+    margin-left: -340px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .5s cubic-bezier(.22,.68,.36,1), opacity .5s ease;
+    cursor: pointer;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+  }
+.pg-media .slide.is-active{ cursor: default; }
+.pg-media .slide-photo{
+    position: relative;
+    height: 220px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+    background: linear-gradient(155deg, #1f2530 0%, #171a20 55%, #121316 100%);
+    background-size: cover;
+    background-position: center;
+    background-origin: content-box;
+    background-clip: content-box;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+.pg-media .slide-photo::before{
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(61,220,132,0.16), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(61,220,132,0.10), transparent 50%);
+  }
+.pg-media .slide-photo-mark{
+    position: relative;
+    font-family: var(--font-serif);
+    font-size: 44px;
+    font-weight: 600;
+    color: rgba(244,245,246,0.14);
+    line-height: 1;
+  }
+.pg-media .slide-photo-tag{
+    position: absolute; top: 16px; left: 20px;
+    font-family: var(--font-mono);
+    font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-tint);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+.pg-media .slide-body{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px 20px;
+  }
+.pg-media .slide-outlet{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+.pg-media .slide-outlet .dot-sep{ width: 3px; height: 3px; border-radius: 50%; background: var(--text-tertiary); flex-shrink: 0; }
+.pg-media .slide-title{
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+.pg-media .slide-tagline{
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    flex: 1;
+  }
+.pg-media .slide-footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
+  }
+.pg-media .slide-cta{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+.pg-media .slide-cta:hover{ color: var(--accent-marker); }
+.pg-media .like-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    color: var(--text-tertiary);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: border-color .18s ease, color .18s ease;
+  }
+.pg-media .like-btn:hover{ border-color: var(--accent); color: var(--text-primary); }
+.pg-media .like-btn.liked{ color: #ff5c7a; border-color: rgba(255,92,122,0.4); }
+.pg-media .like-btn svg{ width: 15px; height: 15px; flex-shrink: 0; }
+.pg-media .like-btn.liked svg{ fill: #ff5c7a; stroke: #ff5c7a; }
+.pg-media .custom-arrow{
+    position: absolute; top: 50%; z-index: 20;
+    width: 46px; height: 46px; margin-top: -23px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background-color: #1C1E23;
+    color: var(--text-secondary);
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .18s ease, color .18s ease, transform .12s ease;
+  }
+.pg-media .custom-arrow:hover{ border-color: var(--accent); color: var(--accent); }
+.pg-media .custom-arrow:active{ transform: scale(0.94) translateY(0); }
+.pg-media .custom-arrow svg{ width: 20px; height: 20px; }
+.pg-media .custom-arrow.prev{ left: -6px; }
+.pg-media .custom-arrow.next{ right: -6px; }
+.pg-media .dots{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+  }
+.pg-media .dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background-color: var(--border);
+    border: none;
+    transition: background-color .18s ease, transform .18s ease, width .18s ease;
+  }
+.pg-media .dot:hover{ background-color: var(--text-tertiary); }
+.pg-media .dot.active{ background-color: var(--accent); width: 22px; border-radius: 999px; }
+@media (max-width: 900px){
+.pg-media .slide{ width: 440px; margin-left: -220px; }
+}
+@media (max-width: 640px){
+.pg-media .career-tabs-slider{ height: 570px; }
+.pg-media .slide{ width: 260px; margin-left: -130px; }
+.pg-media .custom-arrow{ width: 38px; height: 38px; margin-top: -19px; }
+.pg-media .custom-arrow.prev{ left: -2px; }
+.pg-media .custom-arrow.next{ right: -2px; }
+}
+
+
+
 
   /* ---------- Floating "Ask My AI" launcher — TEMPORARILY HIDDEN ----------
      Delete this rule to bring the floating button back. The hero input bar
@@ -701,23 +2344,19 @@
 </style>
 </head>
 <body>
-
 <div class="bg-glow" aria-hidden="true"></div>
 
-<div class="hero">
-
-  <!-- NAV -->
-  <header class="nav-wrap">
+<header class="nav-wrap">
     <nav class="nav" aria-label="Primary">
-      <a href="index.html" class="nav-logo"><img src="assets/logo.png" alt="Bimol the Analyst"></a>
+      <a href="#top" class="nav-logo"><img src="assets/logo.png" alt="Bimol the Analyst"></a>
 
       <ul class="nav-links">
-        <li><a href="about.html">About</a></li>
-        <li><a href="experiences.html">Experiences</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="media.html">Media</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#media">Media</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -733,20 +2372,23 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <ul>
-        <li><a href="about.html">About</a></li>
-        <li><a href="experiences.html">Experiences</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="media.html">Media</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#media">Media</a></li>
         <li class="divider"></li>
         <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </div>
   </header>
 
+<main>
+<section class="hero" id="home">
+
   <!-- IDENTITY -->
-  <main class="identity" id="top">
+  <div class="identity" id="top">
     <div class="avatar">
       <img src="assets/profile-optimized.jpg" alt="Bimol Chandra Das" width="700" height="874">
     </div>
@@ -761,11 +2403,11 @@
       <span>Researcher</span>
     </p>
 
-    <button class="scroll-hint" type="button" onclick="window.scrollBy({top: window.innerHeight * 0.85, behavior: 'smooth'})">
+    <button class="scroll-hint" type="button" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
       <span>↓</span>
       <span>Scroll</span>
     </button>
-  </main>
+  </div>
 
   <!-- AI COMPANION — HERO INPUT BAR -->
   <div class="dock-wrap">
@@ -786,7 +2428,1003 @@
     </form>
   </div>
 
+</section>
+
+<section id="about" class="pg pg-about">
+<div class="wrap">
+
+  <div class="about-page">
+    <div class="about-glass">
+      <h1 class="about-section-title">About Me</h1>
+      <div class="about-layout">
+
+        <div class="about-photo-col">
+          <img class="about-image" src="assets/profile-optimized.jpg" alt="Bimol Chandra Das" width="700" height="874">
+          <div class="about-stats-row">
+            <div class="about-box">
+              <div class="about-title">Publications</div>
+              <span class="about-subtitle">12+ Papers</span>
+            </div>
+            <div class="about-box">
+              <div class="about-title">Citations</div>
+              <span class="about-subtitle">271+ Total</span>
+            </div>
+            <div class="about-box">
+              <div class="about-title">h-Index</div>
+              <span class="about-subtitle">11</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right-col">
+          <div class="about-description-box">
+            <span class="about-name">Bimol Chandra Das</span>
+            <p class="about-role">Data Scientist · Statistician · Researcher</p>
+            <p class="about-description">Data Analyst with 5+ years driving operational and product strategy through analytics, automation, and business intelligence, currently focused on logistics and supply chain performance. Proven track record establishing analytical frameworks, defining KPIs, and delivering automated reporting and AI-enabled solutions using SQL, Python, GCP, and Tableau. Experienced in experiment design and cross-functional partnership with operations, product, and engineering teams to surface insights that reduce cost, improve service levels, and inform strategic decisions.</p>
+          </div>
+
+          <h2 class="about-page-subtitle">Learn More About Me From My:</h2>
+          <div class="button-container">
+            <a class="about-btn" href="#research">Research</a>
+            <a class="about-btn" href="#projects">Projects</a>
+            <a class="about-btn solid" href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </div>
+          <div class="button-container">
+            <a class="about-btn" href="#experiences">Experiences</a>
+            <a class="about-btn" href="#services">Services</a>
+            <a class="about-btn" href="#media">Media</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
 </div>
+</section>
+
+<section id="experiences" class="pg pg-experiences">
+<div class="wrap">
+
+  <section id="hero" class="exp-hero">
+    <h1 class="hero-title">Experience</h1>
+    <p class="hero-sub">I turn messy operations data into decisions — building automated reporting, BI dashboards, and forecasting models that drive measurable gains across logistics, retail, and marketplace teams.</p>
+    <div class="hero-facts">
+      <span class="fact-chip">5+ Years Experience</span>
+      <span class="fact-chip">SQL · Python · BI</span>
+      <span class="fact-chip">Supply Chain Analytics</span>
+      <span class="fact-chip">3 Industries</span>
+    </div>
+  </section>
+  <section id="experience">
+    <div class="section-head">
+      <h2>Work Experience</h2>
+      <span class="tag">2018 — Present</span>
+    </div>
+    <div class="experience-timeline">
+      <!-- SMH Logistics -->
+      <article class="timeline-item">
+        <span class="timeline-marker" aria-hidden="true"></span>
+        <span class="timeline-connector" aria-hidden="true"></span>
+        <div class="timeline-content">
+          <h3 class="timeline-company">SMH Logistics LLC</h3>
+          <p class="role-title">Logistics Analyst</p>
+          <p class="role-meta">Auburn Hills, Michigan<span class="sep">|</span>April 2026 — Present</p>
+          <ul class="exp-bullets">
+            <li>Automated WMS order ingestion from email and ASN dispatches using scheduled Python scripts.</li>
+            <li>Analyzed WMS and EDI data using SQL and Power Query to improve daily order throughput.</li>
+            <li>Conducted inventory-variance and cycle-count analysis to improve inventory accuracy.</li>
+            <li>Directed cross-docking and resource-planning activities to reduce freight dwell time and cost-to-serve.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="pill">Extensiv WMS</span><span class="pill">EDI</span><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Power Query</span><span class="pill">Inventory Analytics</span>
+          </div>
+        </div>
+      </article>
+      <!-- Shoe Haven -->
+      <article class="timeline-item">
+        <span class="timeline-marker" aria-hidden="true"></span>
+        <span class="timeline-connector" aria-hidden="true"></span>
+        <div class="timeline-content">
+          <h3 class="timeline-company">Shoe Haven Inc.</h3>
+          <p class="role-title">Business Analyst</p>
+          <p class="role-meta">Detroit, Michigan<span class="sep">|</span>March 2024 — December 2025</p>
+          <ul class="exp-bullets">
+            <li>Designed automated ETL pipelines using SQL and Python on Google Cloud Platform to streamline reporting.</li>
+            <li>Developed a product analytics framework to analyze customer behavior and purchasing trends.</li>
+            <li>Built self-service dashboards using Power BI and Tableau to improve real-time decision-making.</li>
+            <li>Established an A/B testing and experimentation framework to increase campaign ROI and operational efficiency.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">GCP</span><span class="pill">Power BI</span><span class="pill">Tableau</span><span class="pill">A/B Testing</span>
+          </div>
+        </div>
+      </article>
+      <!-- Pathao -->
+      <article class="timeline-item">
+        <span class="timeline-marker" aria-hidden="true"></span>
+        <div class="timeline-content">
+          <h3 class="timeline-company">Pathao Limited</h3>
+          <p class="role-title">Data Analyst</p>
+          <p class="role-meta">Dhaka, Bangladesh<span class="sep">|</span>May 2018 — July 2023</p>
+          <ul class="exp-bullets">
+            <li>Analyzed supply-and-demand marketplace data using MySQL, Tableau, and Looker Studio, supporting market expansion into Nepal and the launch of Pathao Pay.</li>
+            <li>Standardized marketplace KPIs — match rate, completion rate, ETA — through automated GCP ETL pipelines and self-service MicroStrategy dashboards.</li>
+            <li>Developed dynamic-pricing models and unit-economics dashboards to inform pricing strategy and reduce cost per trip.</li>
+            <li>Built rider lifecycle and cohort-analysis frameworks using SQL and BigQuery to improve rider retention.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="pill">Marketplace Analytics</span><span class="pill">BigQuery</span><span class="pill">PostgreSQL</span><span class="pill">Python</span><span class="pill">Tableau</span><span class="pill">Pricing Analytics</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="expertise">
+    <div class="section-head">
+      <h2>Core Expertise</h2>
+      <span class="tag">4 capabilities</span>
+    </div>
+    <div class="card-align">
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Supply Chain Analytics</h3>
+        <div class="pill-group">
+          <span class="pill">Demand Forecasting</span><span class="pill">Inventory Optimization</span><span class="pill">WMS/TMS/ERP</span><span class="pill">EDI</span><span class="pill">Cost-to-Serve Analysis</span><span class="pill">Carrier Performance</span><span class="pill">Inventory Accuracy</span><span class="pill">Cross-Docking</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data &amp; Engineering</h3>
+        <div class="pill-group">
+          <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">BigQuery</span><span class="pill">ETL</span><span class="pill">Data Modeling</span><span class="pill">Power Query</span><span class="pill">Data Warehousing</span><span class="pill">Google Cloud Platform</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Business Intelligence</h3>
+        <div class="pill-group">
+          <span class="pill">Power BI</span><span class="pill">Tableau</span><span class="pill">DAX</span><span class="pill">Dashboard Design</span><span class="pill">Automated Reporting</span><span class="pill">Requirements Gathering</span><span class="pill">Stakeholder Management</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Analytics &amp; Statistics</h3>
+        <div class="pill-group">
+          <span class="pill">Predictive Analytics</span><span class="pill">Time-Series Forecasting</span><span class="pill">Regression Analysis</span><span class="pill">A/B Testing</span><span class="pill">Root Cause Analysis</span><span class="pill">Cohort Analysis</span><span class="pill">Machine Learning</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section id="education">
+    <div class="section-head">
+      <h2>Education &amp; Credentials</h2>
+      <span class="tag">2015 — 2025</span>
+    </div>
+    <div class="card-align">
+    <div class="edu-cred-grid">
+      <div>
+        <div class="edu-cred-col-label">Education</div>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div class="edu-school">Trine University</div>
+            <div class="edu-degree">M.S. in Business Analytics</div>
+            <div class="edu-meta">Indiana, USA · August 2023 — December 2025</div>
+            <div class="gpa-badge">★ GPA 3.95 / 4.00</div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-school">University of Dhaka</div>
+            <div class="edu-degree">B.S. in Statistics</div>
+            <div class="edu-meta">Dhaka, Bangladesh · February 2015 — September 2019</div>
+          </div>
+        </div>
+      </div>
+      <div id="credentials">
+        <div class="edu-cred-col-label">Credentials</div>
+        <div class="cert-grid">
+          <a class="cert-card" href="https://www.iiba.org/certification/" target="_blank" rel="noopener">
+            <div class="cert-icon">CBP</div>
+            <div class="cert-body">
+              <div class="cert-name">Certified Business Professional</div>
+              <div class="cert-org">IIBA</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+          <a class="cert-card" href="https://www.pmi.org/certifications/project-management-pmp" target="_blank" rel="noopener">
+            <div class="cert-icon">PMP</div>
+            <div class="cert-body">
+              <div class="cert-name">Project Management Professional</div>
+              <div class="cert-org">PMI</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+          <a class="cert-card" href="https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/" target="_blank" rel="noopener">
+            <div class="cert-icon">PL-300</div>
+            <div class="cert-body">
+              <div class="cert-name">Power BI Data Analyst Associate</div>
+              <div class="cert-org">Microsoft</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+          <a class="cert-card" href="https://grow.google/certificates/data-analytics/" target="_blank" rel="noopener">
+            <div class="cert-icon">GCP</div>
+            <div class="cert-body">
+              <div class="cert-name">Data Analytics Professional Certificate</div>
+              <div class="cert-org">Google</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+          <a class="cert-card" href="https://www.coursera.org/professional-certificates/ibm-data-analyst" target="_blank" rel="noopener">
+            <div class="cert-icon">IBM</div>
+            <div class="cert-body">
+              <div class="cert-name">Data Analyst Professional Certificate</div>
+              <div class="cert-org">IBM</div>
+            </div>
+            <span class="cert-link">View Credential ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section id="leadership">
+    <div class="section-head">
+      <h2>Honors &amp; Leadership</h2>
+      <span class="tag">2017 — Present</span>
+    </div>
+    <div class="card-align">
+    <div class="leadership-split">
+      <div>
+        <div class="subsection-head">
+          <div class="subsection-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg>
+          </div>
+          <h3>Honors</h3>
+        </div>
+        <ul class="honors-list">
+          <li><strong>Student Immersion Experience</strong><span class="divider">|</span>South Bend–Elkhart Regional Partnership<span class="divider">|</span>Spring 2024</li>
+          <li><strong>Student Immersion Experience</strong><span class="divider">|</span>South Bend–Elkhart Regional Partnership<span class="divider">|</span>Spring 2023</li>
+          <li><strong>Chairman's Excellence Award</strong><span class="divider">|</span>University of Dhaka<span class="divider">|</span>2018</li>
+          <li><strong>UGC Scholarship</strong><span class="divider">|</span>University of Dhaka<span class="divider">|</span>2017</li>
+        </ul>
+      </div>
+      <div>
+        <div class="subsection-head">
+          <div class="subsection-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5 4 10l3-3 4.5 4.5"/><path d="M15.5 14.5 20 10l-3-3-4.5 4.5"/><path d="M8.5 14.5c1 1.5 2.2 2.3 3.5 2.3s2.5-.8 3.5-2.3"/></svg>
+          </div>
+          <h3>Leadership</h3>
+        </div>
+        <div class="leadership-grid">
+          <div class="leadership-card">
+            <div class="leadership-role">President</div>
+            <p class="org">Bangladesh Student Association</p>
+            <p>Trine University · 2023 – Present · Indiana, USA</p>
+          </div>
+          <div class="leadership-card">
+            <div class="leadership-role">Co-Founder &amp; Vice President</div>
+            <p class="org">Dhaka College Analytics Club</p>
+            <p>2022 – Present · Dhaka, Bangladesh</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section id="cta" style="border-bottom:none;">
+    <div class="cta-panel">
+      <h2>Let's keep going</h2>
+      <p>See the work behind these numbers, dig into the research, or grab the full résumé.</p>
+      <div class="cta-actions">
+        <a class="btn" href="#projects">Explore Projects →</a>
+        <a class="btn ghost" href="#research">View Research →</a>
+        <a class="btn ghost" href="assets/resume.pdf" target="_blank" rel="noopener">Download Resume ↓</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</section>
+
+<section id="research" class="pg pg-research">
+<div class="wrap">
+
+  <section class="research-hero">
+    <h1>Research &amp; Publications</h1>
+    <p class="hero-sub">Healthcare Technology researcher specializing in AI-driven healthcare analytics, EHR optimization, and IoT-enabled remote patient monitoring (RPM). Uses machine learning, statistical modeling, and data mining to deliver real-time clinical insights, improve care efficiency, and support evidence-based decision-making. Conducts interdisciplinary research in health informatics, predictive analytics, and wearable technologies to reduce chronic disease burden.</p>
+    <div class="hero-disciplines">
+      <span class="discipline-chip">Data Mining</span>
+      <span class="discipline-chip">Data Structures</span>
+      <span class="discipline-chip">Databases</span>
+      <span class="discipline-chip">Statistics</span>
+      <span class="discipline-chip">Public Health</span>
+    </div>
+    <div class="hero-stats">
+      <span><span class="count">12</span> Publications</span><span class="stat-sep">|</span>
+      <span><span class="count">4</span> Book Chapters</span><span class="stat-sep">|</span>
+      <span><span class="count">1</span> Patent</span><span class="stat-sep">|</span>
+      <span><span class="count">1</span> Copyright</span>
+    </div>
+    <div class="hero-links">
+      <a href="https://scholar.google.com/citations?user=K9cVB9kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://orcid.org/0009-0007-8388-8883" target="_blank" rel="noopener">ORCID ↗</a>
+      <a href="https://www.researchgate.net/profile/Bimol-Chandra-Das" target="_blank" rel="noopener">ResearchGate ↗</a>
+    </div>
+  </section>
+
+  <div class="featured">
+    <div class="featured-label">Featured Research</div>
+    <div class="featured-grid">
+      <div class="featured-card">
+        <span class="featured-topic">Patent · Healthcare AI</span>
+        <div class="featured-title">Smart Wearable Health Monitoring Device Powered by AI</div>
+        <div class="featured-meta">UK Intellectual Property Office · 2025 · Patent</div>
+        <a class="featured-link" href="https://www.researchgate.net/publication/394405444_Smart_Wearable_Health_Monitoring_Device_Powered_by_AI" target="_blank" rel="noopener">View Research →</a>
+      </div>
+      <div class="featured-card">
+        <span class="featured-topic">Healthcare AI</span>
+        <div class="featured-title">Advancing Healthcare Transformation: AI-Driven Precision Medicine and Scalable Innovations Through Data Analytics</div>
+        <div class="featured-meta">Edelweiss Applied Science and Technology · 2024 · Published · Cited by 33</div>
+        <a class="featured-link" href="https://www.researchgate.net/publication/387309643_Advancing_healthcare_transformation_AI-driven_precision_medicine_and_scalable_innovations_through_data_analytics" target="_blank" rel="noopener">View Research →</a>
+      </div>
+      <div class="featured-card">
+        <span class="featured-topic">Cybersecurity &amp; Healthcare AI</span>
+        <div class="featured-title">The Role of AI and Data Integration in Enhancing Data Protection in U.S. Digital Public Health: An Empirical Study</div>
+        <div class="featured-meta">Edelweiss Applied Science and Technology · 2024 · Published · Cited by 24</div>
+        <a class="featured-link" href="https://www.researchgate.net/publication/387310420_The_role_of_AI_and_data_integration_in_enhancing_data_protection_in_US_digital_public_health_an_empirical_study" target="_blank" rel="noopener">View Research →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="research">
+
+    <!-- LEFT: PUBLICATIONS -->
+    <div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="publications" role="tab" aria-selected="true">Publications <sup>12</sup></button>
+        <button class="tab" data-tab="books" role="tab" aria-selected="false">Books <sup>4</sup></button>
+        <button class="tab" data-tab="patent" role="tab" aria-selected="false">Patent <sup>1</sup></button>
+        <button class="tab" data-tab="copyright" role="tab" aria-selected="false">Copyright <sup>1</sup></button>
+      </div>
+
+      <div class="panel" id="panel-publications" role="tabpanel">
+        <ul class="pub-list">
+          <li class="pub-item">
+            <span class="pub-year">2026</span>
+            <div>
+              <div class="pub-title">Explainable AI for NAFLD Prediction Using Clinical and Lifestyle Data</div>
+              <div class="pub-venue">ICECTE 2026 — 5th Int'l Conf. on Electrical Computer &amp; Telecommunication Engineering</div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/402458470_Explainable_AI_for_NAFLD_Prediction_Using_Clinical_and_Lifestyle_Data" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2025</span>
+            <div>
+              <div class="pub-title">Edge-AI-Enabled IoT for Real-Time Remote Patient Monitoring</div>
+              <div class="pub-venue">IEEE Conference</div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/399705825_Edge-AI-Enabled_IoT_for_Real-Time_Remote_Patient_Monitoring" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2025</span>
+            <div>
+              <div class="pub-title">A Hybrid AI Model for Health Data Analysis and Disease Prediction Using Wearable Technology</div>
+              <div class="pub-venue">IEEE Conference</div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/399701899_A_Hybrid_AI_Model_for_Health_Data_Analysis_and_Disease_Prediction_Using_Wearable_Technology" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2025</span>
+            <div>
+              <div class="pub-title">Detecting Cryptocurrency Scams in the USA: A Machine Learning-Based Analysis of Scam Patterns and Behaviors</div>
+              <div class="pub-venue"><em>Journal of Ecohumanism, 4(2), 2091–2111</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/389841316_Detecting_Cryptocurrency_Scams_in_the_USA_A_Machine_Learning-Based_Analysis_of_Scam_Patterns_and_Behaviors" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2025</span>
+            <div>
+              <div class="pub-title">Predictive Analytics for Telecom Customer Churn: Enhancing Retention Strategies in the US Market</div>
+              <div class="pub-venue"><em>Journal of Computer Science and Technology Studies, 7(1), 30–45</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/388136325_Predictive_Analytics_for_Telecom_Customer_Churn_Enhancing_Retention_Strategies_in_the_US_Market" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2025</span>
+            <div>
+              <div class="pub-title">Sentiment Analysis of Social Media Data: Business Insights and Consumer Behavior Trends in the USA</div>
+              <div class="pub-venue"><em>Edelweiss Applied Science and Technology, 9(1), 515–535</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/387883733_Sentiment_analysis_of_social_media_data_business_insights_and_consumer_behavior_trends_in_the_USA" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2024</span>
+            <div>
+              <div class="pub-title">Empowering Modern Business Intelligence (BI) Tools for Data-Driven Decision-Making: Innovations with AI and Analytics Insights</div>
+              <div class="pub-venue"><em>Edelweiss Applied Science and Technology, 8(6), 8333–8346</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/387310502_Empowering_modern_business_intelligence_BI_tools_for_data-driven_decision-making_Innovations_with_AI_and_analytics_insights" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2024</span>
+            <div>
+              <div class="pub-title">The Role of AI and Data Integration in Enhancing Data Protection in U.S. Digital Public Health: An Empirical Study</div>
+              <div class="pub-venue"><em>Edelweiss Applied Science and Technology, 8(6), 8308–8321</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/387310420_The_role_of_AI_and_data_integration_in_enhancing_data_protection_in_US_digital_public_health_an_empirical_study" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2024</span>
+            <div>
+              <div class="pub-title">Advancing Healthcare Transformation: AI-Driven Precision Medicine and Scalable Innovations Through Data Analytics</div>
+              <div class="pub-venue"><em>Edelweiss Applied Science and Technology, 8(6), 8322–8332</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/387309643_Advancing_healthcare_transformation_AI-driven_precision_medicine_and_scalable_innovations_through_data_analytics" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2024</span>
+            <div>
+              <div class="pub-title">The Impact of Wearable Technology on Health Monitoring: A Data-Driven Analysis with Real-World Case Studies and Innovations</div>
+              <div class="pub-venue"><em>Journal of Electrical Systems, 20(11s)</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/391320170_The_Impact_of_Wearable_Technology_on_Health_Monitoring_A_Data-Driven_Analysis_with_Real-World_Case_Studies_and_Innovations" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2023</span>
+            <div>
+              <div class="pub-title">Evaluating the Effectiveness of Different Machine Learning Models in Predicting Customer Churn in the USA</div>
+              <div class="pub-venue"><em>Journal of Business and Management Studies, 5(5), 267–281</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/391400763_Evaluating_the_Effectiveness_of_Different_Machine_Learning_Models_in_Predicting_Customer_Churn_in_the_USA" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-year">2023</span>
+            <div>
+              <div class="pub-title">AI-Enhanced Stock Market Prediction: Evaluating Machine Learning Models for Financial Forecasting in the USA</div>
+              <div class="pub-venue"><em>Journal of Business and Management Studies, 5(4), 152–166</em></div>
+              <div class="pub-actions"><a href="https://www.researchgate.net/publication/391400325_AI-Enhanced_Stock_Market_Prediction_Evaluating_Machine_Learning_Models_for_Financial_Forecasting_in_the_USA" target="_blank" rel="noopener">View Publication</a></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- BOOKS -->
+      <div class="panel" id="panel-books" role="tabpanel" hidden>
+        <div class="book-card">
+          <span class="book-type">Chapter</span>
+          <div>
+            <div class="book-title">Generative AI for Computer-Assisted Language Learning</div>
+            <div class="book-meta">In <em>Artificial Intelligence and the Future of Personalized Education</em> (ed. Aras Bozkurt) · IGI Global Scientific Publishing · 2025</div>
+            <div class="pub-actions" style="margin-top:12px;"><a href="https://www.researchgate.net/publication/396847351_Generative_AI_for_Computer-Assisted_Language_Learning" target="_blank" rel="noopener">View Book Chapter</a></div>
+          </div>
+        </div>
+        <div class="book-card">
+          <span class="book-type">Chapter</span>
+          <div>
+            <div class="book-title">AI-Driven Triage Systems in Emergency Healthcare</div>
+            <div class="book-meta">In <em>AI in Advanced Systems, Robotics, and Healthcare</em> (ed. Jingyuan Zhao) · IGI Global Scientific Publishing · 2025</div>
+            <div class="pub-actions" style="margin-top:12px;"><a href="https://www.researchgate.net/publication/395845107_AI-Driven_Triage_Systems_in_Emergency_Healthcare" target="_blank" rel="noopener">View Book Chapter</a></div>
+          </div>
+        </div>
+        <div class="book-card">
+          <span class="book-type">Chapter</span>
+          <div>
+            <div class="book-title">Spatial Data Governance for Healthcare Metaverse</div>
+            <div class="book-meta">In <em>Digital Technologies for Sustainability and Quality Control</em> (ed. Afef Khalil) · IGI Global Scientific Publishing · 2025</div>
+            <div class="pub-actions" style="margin-top:12px;"><a href="https://www.researchgate.net/publication/390402624_Spatial_Data_Governance_for_Healthcare_Metaverse" target="_blank" rel="noopener">View Book Chapter</a></div>
+          </div>
+        </div>
+        <div class="book-card">
+          <span class="book-type">Chapter</span>
+          <div>
+            <div class="book-title">Strategies for Spatial Data Management in Cloud Environments</div>
+            <div class="book-meta">In <em>Innovations in Optimization and Machine Learning</em>, pp. 181–204 · IGI Global Scientific Publishing · 2025</div>
+            <div class="pub-actions" style="margin-top:12px;"><a href="https://www.researchgate.net/publication/388303280_Strategies_for_Spatial_Data_Management_in_Cloud_Environments" target="_blank" rel="noopener">View Book Chapter</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATENT -->
+      <div class="panel" id="panel-patent" role="tabpanel" hidden>
+        <div class="ip-card">
+          <span class="ip-type">Patent</span>
+          <div>
+            <div class="ip-title">Smart Wearable Health Monitoring Device Powered by AI</div>
+            <div class="ip-field-row">
+              <div class="ip-field"><span class="ip-field-label">Jurisdiction</span><span class="ip-field-value">United Kingdom</span></div>
+              <div class="ip-field"><span class="ip-field-label">Filing Office</span><span class="ip-field-value">UK Intellectual Property Office (UKIPO)</span></div>
+              <div class="ip-field"><span class="ip-field-label">Patent No.</span><span class="ip-field-value">6459576</span></div>
+              <div class="ip-field"><span class="ip-field-label">Status</span><span class="ip-field-value">Published</span></div>
+              <div class="ip-field"><span class="ip-field-label">Year</span><span class="ip-field-value">2025</span></div>
+              <div class="ip-field"><span class="ip-field-label">Inventor</span><span class="ip-field-value">Bimol Chandra Das</span></div>
+            </div>
+            <div class="pub-actions" style="margin-top:12px;"><a href="https://www.researchgate.net/publication/394405444_Smart_Wearable_Health_Monitoring_Device_Powered_by_AI" target="_blank" rel="noopener">View Record</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COPYRIGHT -->
+      <div class="panel" id="panel-copyright" role="tabpanel" hidden>
+        <div class="ip-card">
+          <span class="ip-type">Copyright</span>
+          <div>
+            <div class="ip-title">Edge-AI-Enabled IoT for Real-Time Remote Patient Monitoring</div>
+            <div class="ip-field-row">
+              <div class="ip-field"><span class="ip-field-label">Registering Office</span><span class="ip-field-value">Canadian Intellectual Property Office (CIPO)</span></div>
+              <div class="ip-field"><span class="ip-field-label">Registration No.</span><span class="ip-field-value">18241175</span></div>
+              <div class="ip-field"><span class="ip-field-label">Status</span><span class="ip-field-value">Published</span></div>
+              <div class="ip-field"><span class="ip-field-label">Owner / Author</span><span class="ip-field-value">Bimol Chandra Das</span></div>
+              <div class="ip-field"><span class="ip-field-label">Year</span><span class="ip-field-value">2025</span></div>
+            </div>
+            <div class="pub-actions" style="margin-top:12px;"><a href="https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en" target="_blank" rel="noopener">View Record</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <aside class="sidebar">
+      <div class="side-section">
+        <div class="side-label">Research Impact</div>
+        <div class="side-row">
+          <span class="side-row-label">Google Scholar Citations</span>
+          <span class="side-row-value">277</span>
+        </div>
+        <div class="side-row">
+          <span class="side-row-label">ResearchGate Citations</span>
+          <span class="side-row-value">343</span>
+        </div>
+        <div class="side-row">
+          <span class="side-row-label">h-index</span>
+          <span class="side-row-value">11</span>
+        </div>
+        <div class="impact-updated">Last updated: Aug 2026</div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Research Profiles</div>
+        <div class="profile-links">
+          <a href="https://scholar.google.com/citations?user=K9cVB9kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span class="arrow">↗</span></a>
+          <a href="https://orcid.org/0009-0007-8388-8883" target="_blank" rel="noopener">ORCID <span class="arrow">↗</span></a>
+          <a href="https://www.researchgate.net/profile/Bimol-Chandra-Das" target="_blank" rel="noopener">ResearchGate <span class="arrow">↗</span></a>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Editorial Service</div>
+        <div class="editorial-entry">
+          <div class="editorial-role">Editorial Board Member</div>
+          <div class="editorial-journal">Journal of Mathematics &amp; Statistics Studies</div>
+        </div>
+        <div class="editorial-entry">
+          <div class="editorial-role">Reviewer</div>
+          <div class="editorial-journal">Cureus Journal of Medical Science</div>
+        </div>
+        <div class="editorial-entry">
+          <div class="editorial-role">Reviewer</div>
+          <div class="editorial-journal">Journal of International Students</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <section class="research-cta">
+    <h2>Let's collaborate</h2>
+    <p>Explore my full publication record, connect on a research platform, or reach out about a collaboration.</p>
+    <div class="cta-actions">
+      <a class="cta-btn primary" href="https://scholar.google.com/citations?user=K9cVB9kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a class="cta-btn" href="https://orcid.org/0009-0007-8388-8883" target="_blank" rel="noopener">ORCID ↗</a>
+      <a class="cta-btn" href="https://www.researchgate.net/profile/Bimol-Chandra-Das" target="_blank" rel="noopener">ResearchGate ↗</a>
+      <a class="cta-btn" href="mailto:bimoldas.dsc@gmail.com">Discuss Collaboration →</a>
+    </div>
+  </section>
+
+</div>
+</section>
+
+<section id="projects" class="pg pg-projects">
+<div class="wrap">
+
+  <div class="projects-page">
+    <div class="project-section-title-wrap">
+      <h1 class="project-section-title">My Projects</h1>
+    </div>
+    <div class="project-stack" id="projectStack">
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 0); z-index: 1;">
+        <article class="project-card tint-1" style="transform: scale(calc(1 - var(--stack-shrink) * 0));">
+          <button class="project-like-btn" data-index="0" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">SQL • Tableau • Data Visualization</div>
+              <span class="project-card-title">SQL-Driven Insights from Web and Transactional Data</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Queried and joined web and transactional datasets to uncover customer behavior and business performance trends, visualized through an interactive Tableau dashboard.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">SQL</span>
+                <span class="project-card-tag">Tableau</span>
+                <span class="project-card-tag">Data Visualization</span>
+              </div>
+              <a class="project-card-cta" href="https://public.tableau.com/app/profile/bimol.chandra.das/viz/shared/FFG9STC28" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-10-1.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 1); z-index: 2;">
+        <article class="project-card tint-2" style="transform: scale(calc(1 - var(--stack-shrink) * 1));">
+          <button class="project-like-btn" data-index="1" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Tableau • Market Research • Energy</div>
+              <span class="project-card-title">American Energy Market Regulatory (AEMR) Case Study</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Analyzed U.S. energy market structures, regulatory frameworks, and market behavior, translating complex data into a clear, decision-focused Tableau dashboard.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Tableau</span>
+                <span class="project-card-tag">Regulatory Analysis</span>
+                <span class="project-card-tag">Energy Markets</span>
+              </div>
+              <a class="project-card-cta" href="https://public.tableau.com/app/profile/bimol.chandra.das/viz/shared/FFG9STC28" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/02/Asset-10.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 2); z-index: 3;">
+        <article class="project-card tint-3" style="transform: scale(calc(1 - var(--stack-shrink) * 2));">
+          <button class="project-like-btn" data-index="2" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Tableau • Sales • Profitability</div>
+              <span class="project-card-title">ChemCorp Sales and Profitability Analysis</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Built a Tableau Story exploring sales performance, profitability drivers, and category trends for ChemCorp using narrative-driven data visualization.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Tableau</span>
+                <span class="project-card-tag">Data Storytelling</span>
+                <span class="project-card-tag">Sales Analysis</span>
+              </div>
+              <a class="project-card-cta" href="https://public.tableau.com/views/ChemcorpIncorporated_17357891589510/Story1" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-9.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 3); z-index: 4;">
+        <article class="project-card tint-4" style="transform: scale(calc(1 - var(--stack-shrink) * 3));">
+          <button class="project-like-btn" data-index="3" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Jupyter Notebook • Behavioral Analytics</div>
+              <span class="project-card-title">User Screen Time Patterns &amp; Notification Impact Analysis</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Conducted exploratory analysis of screen-time and notification data in Python to uncover behavioral usage patterns and their impact on user engagement.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Jupyter Notebook</span>
+                <span class="project-card-tag">Exploratory Analysis</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Analyzing-Screen-Time-With-Python" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-10.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 4); z-index: 5;">
+        <article class="project-card tint-5" style="transform: scale(calc(1 - var(--stack-shrink) * 4));">
+          <button class="project-like-btn" data-index="4" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Power BI • Sales Analytics • Dashboarding</div>
+              <span class="project-card-title">Comprehensive Sales Data Analytics Project with Power BI</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Modeled sales data and built an interactive Power BI dashboard reporting revenue, profitability, and key performance trends for faster business decision-making.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Power BI</span>
+                <span class="project-card-tag">Data Modeling</span>
+                <span class="project-card-tag">KPI Reporting</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Sales-Data-Analytics-Project-with-Power-BI" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-10-1.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 5); z-index: 6;">
+        <article class="project-card tint-6" style="transform: scale(calc(1 - var(--stack-shrink) * 5));">
+          <button class="project-like-btn" data-index="5" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">R • Data Science • Capstone</div>
+              <span class="project-card-title">Applied Data Science with R Capstone</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Completed an applied data science capstone in R, covering the full workflow from data cleaning and exploration to statistical modeling and presentation of findings.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">R</span>
+                <span class="project-card-tag">Statistical Modeling</span>
+                <span class="project-card-tag">Data Science</span>
+              </div>
+              <a class="project-card-cta" href="https://1drv.ms/p/s!AhvqTMF6Mhw1jAxzY0d6EwpnkL1l?e=gDEsYB" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-8-1.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 6); z-index: 7;">
+        <article class="project-card tint-7" style="transform: scale(calc(1 - var(--stack-shrink) * 6));">
+          <button class="project-like-btn" data-index="6" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Statistical Analysis</div>
+              <span class="project-card-title">Statistical Insights on Car Mileage Efficiency</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Applied statistical analysis techniques in Python to evaluate car mileage efficiency and identify the key factors driving fuel performance.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Statistics</span>
+                <span class="project-card-tag">Data Analysis</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Statistical-Analysis-on-Car-Mileage" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-8-2.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 7); z-index: 8;">
+        <article class="project-card tint-8" style="transform: scale(calc(1 - var(--stack-shrink) * 7));">
+          <button class="project-like-btn" data-index="7" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Clustering • Forecasting</div>
+              <span class="project-card-title">Data-Driven Optimization of Store Formats Using Sales Clustering</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Applied clustering techniques to sales data to optimize store formats and built forecasting models to support new store launch decisions.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Clustering</span>
+                <span class="project-card-tag">Sales Forecasting</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/New-Store-Launch-Forecasting" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-8-3.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 8); z-index: 9;">
+        <article class="project-card tint-9" style="transform: scale(calc(1 - var(--stack-shrink) * 8));">
+          <button class="project-like-btn" data-index="8" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Exploratory Analysis • Visualization</div>
+              <span class="project-card-title">Marketing Data Analysis with Visual Insights</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Performed exploratory and statistical analysis of marketing data in Python, translating findings into clear visual representations of campaign performance.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Statistical Analysis</span>
+                <span class="project-card-tag">Data Visualization</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Exploratory-and-statistical-analysis-with-visual-representation-of-marketing-dat" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-10-2.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+      <div class="project-stack-item" style="top: calc(var(--stack-base) + var(--stack-step) * 9); z-index: 10;">
+        <article class="project-card tint-10" style="transform: scale(calc(1 - var(--stack-shrink) * 9));">
+          <button class="project-like-btn" data-index="9" aria-label="Like this project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <div class="project-card-grid">
+            <div class="project-card-text">
+              <div class="project-card-kicker">Python • Regression • Predictive Modeling</div>
+              <span class="project-card-title">Predictive Modeling with Regression in Python</span>
+              <hr class="project-card-divider">
+              <p class="project-card-tagline">Built linear and logistic regression models in Python to predict outcomes and evaluate relationships between key variables.</p>
+              <div class="project-card-tags">
+                <span class="project-card-tag">Python</span>
+                <span class="project-card-tag">Regression</span>
+                <span class="project-card-tag">Predictive Modeling</span>
+              </div>
+              <a class="project-card-cta" href="https://github.com/bimolcdas/Linear-and-Logistic-Regression" target="_blank" rel="noopener">Learn More →</a>
+            </div>
+            <div class="project-card-image" style="background-image:url('https://bimoltheanalyst.com/wp-content/uploads/2025/01/Asset-8-6.png');"></div>
+          </div>
+          <span class="project-likes-count">Likes: <span class="likes-display">0</span></span>
+        </article>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section id="services" class="pg pg-services">
+<div class="wrap">
+
+  <section class="services">
+    <div class="services-head">
+      <h1>Data & Analytics <span class="accent-word">Solutions</span></h1>
+      <p class="services-sub">I turn fragmented operational data into reliable reporting, automated workflows, and better business decisions.</p>
+      <p class="hero-domains"><span>Analytics</span> • <span>BI & Reporting</span> • <span>Data Engineering</span> • <span>Automation</span> • <span>Supply Chain</span> • <span>Advisory</span></p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc featured">
+        <div class="svc-top">
+          <div class="svc-badge">AD</div>
+          <div class="svc-rank">01</div>
+        </div>
+        <h3>Analytics & Decision Support</h3>
+        <p class="svc-value">Turn raw operational data into clear KPIs, forecasts, and decision-ready insight.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Teams that need clearer performance measurement and decision support.</p>
+        <ul class="svc-bullets">
+          <li>KPI and success-metric design</li>
+          <li>Operational and performance analytics</li>
+          <li>Forecasting and statistical analysis</li>
+          <li>Requirements diagnosis and reporting strategy</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Analytics & Decision Support service">Explore Service →</a>
+      </article>
+
+      <article class="svc featured">
+        <div class="svc-top">
+          <div class="svc-badge">BI</div>
+          <div class="svc-rank">02</div>
+        </div>
+        <h3>BI & Executive Reporting</h3>
+        <p class="svc-value">Turn fragmented reporting into reliable, decision-ready dashboards and recurring executive insight.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Teams relying on spreadsheets, disconnected reports, or manual KPI reporting.</p>
+        <ul class="svc-bullets">
+          <li>Executive and operational dashboards</li>
+          <li>Power Query cleaning and transformation</li>
+          <li>Data modeling, relationships, and DAX measures</li>
+          <li>KPI design and performance analysis</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore BI & Executive Reporting service">Explore Service →</a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <div class="svc-badge">DP</div>
+          <div class="svc-rank">03</div>
+        </div>
+        <h3>Data Pipelines & Engineering</h3>
+        <p class="svc-value">Build reliable pipelines and warehouse structures that turn scattered sources into analysis-ready data.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Organizations combining data from multiple systems, files, APIs, and databases.</p>
+        <ul class="svc-bullets">
+          <li>ETL pipeline design and automation</li>
+          <li>API and multi-source data ingestion</li>
+          <li>Warehouse and lakehouse architecture</li>
+          <li>Bronze / Silver / Gold data modeling</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Data Pipelines & Engineering service">Explore Service →</a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <div class="svc-badge">WA</div>
+          <div class="svc-rank">04</div>
+        </div>
+        <h3>Workflow Automation</h3>
+        <p class="svc-value">Automate recurring reporting and data-prep work so your team spends less time on manual tasks.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Teams spending significant time on repetitive reporting or data-preparation tasks.</p>
+        <ul class="svc-bullets">
+          <li>Python-based automation scripts</li>
+          <li>Recurring / scheduled reporting workflows</li>
+          <li>Data processing and cleansing automation</li>
+          <li>System and API integrations</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Workflow Automation service">Explore Service →</a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <div class="svc-badge">SC</div>
+          <div class="svc-rank">05</div>
+        </div>
+        <h3>Supply Chain & Operations Analytics</h3>
+        <p class="svc-value">Turn inventory, logistics, and operations data into throughput and cost-to-serve visibility.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Logistics, distribution, warehousing, inventory, and operations teams.</p>
+        <ul class="svc-bullets">
+          <li>Inventory and logistics analytics</li>
+          <li>WMS / TMS / EDI data integration</li>
+          <li>Cost-to-serve and throughput analysis</li>
+          <li>Operational KPI dashboards</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Supply Chain & Operations Analytics service">Explore Service →</a>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <div class="svc-badge">AS</div>
+          <div class="svc-rank">06</div>
+        </div>
+        <h3>Analytics Strategy & Advisory</h3>
+        <p class="svc-value">Define the roadmap, KPIs, and architecture before you invest in tools or dashboards.</p>
+        <p class="svc-bestfor"><b>Best for:</b> Teams deciding what to build, how to measure it, or how to structure analytics capability.</p>
+        <ul class="svc-bullets">
+          <li>Requirements gathering and roadmapping</li>
+          <li>KPI architecture and metric design</li>
+          <li>BI planning and tool evaluation</li>
+          <li>Technical assessment and recommendations</li>
+        </ul>
+        <a class="svc-link" href="#" aria-label="Explore Analytics Strategy & Advisory service">Explore Service →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band" id="book">
+    <div class="cta-text">
+      <h3>Need help building a more reliable analytics operation?</h3>
+      <p>From data pipelines to decision-ready dashboards, let's design a practical solution around your business needs and existing systems.</p>
+    </div>
+    <a href="https://calendly.com/bimol-das/let-s-talk" target="_blank" rel="noopener" class="btn">Discuss Your Project →</a>
+  </section>
+
+</div>
+</section>
+
+<section id="media" class="pg pg-media">
+<div class="wrap">
+
+  <div class="media-head">
+    <h1>Press &amp; Media <span class="accent-word">Coverage</span></h1>
+  </div>
+  <div class="career-tab-page">
+    <div class="career-tabs-slider" id="slider">
+      <div class="slide-container" id="slideContainer"></div>
+      <button class="custom-arrow prev" id="prevBtn" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="custom-arrow next" id="nextBtn" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+</div>
+</section>
+
+</main>
 
 <!-- AI COMPANION — FLOATING LAUNCHER -->
 <button id="ai-launch" aria-label="Open AI Companion" title="Open AI Companion">
@@ -1060,7 +3698,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.hidden) closeWindow(); });
   windowScrollBtn.addEventListener('click', () => {
     closeWindow();
-    window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+    document.getElementById('about').scrollIntoView({behavior:'smooth'});
   });
 
   // ---- Wiring: in-window form ----
@@ -1120,6 +3758,239 @@
   checkAiStatus();
   setInterval(checkAiStatus, 60000);
   // ================== /AI COMPANION ==================
+
+(function(){
+  function layoutTimelineConnectors(){
+    const items = Array.from(document.querySelectorAll('.timeline-item'));
+    items.forEach((item, i) => {
+      const connector = item.querySelector('.timeline-connector');
+      if (!connector) return;
+      const nextItem = items[i + 1];
+      if (!nextItem) { connector.style.height = '0px'; return; }
+      const marker = item.querySelector('.timeline-marker');
+      const nextMarker = nextItem.querySelector('.timeline-marker');
+      const itemRect = item.getBoundingClientRect();
+      const markerRect = marker.getBoundingClientRect();
+      const nextMarkerRect = nextMarker.getBoundingClientRect();
+      const markerCenterY = markerRect.top + markerRect.height / 2;
+      const nextCenterY = nextMarkerRect.top + nextMarkerRect.height / 2;
+      const topOffset = markerCenterY - itemRect.top;
+      const length = nextCenterY - markerCenterY;
+      connector.style.top = topOffset + 'px';
+      connector.style.height = Math.max(0, length) + 'px';
+    });
+  }
+  let connectorResizeTimer;
+  const scheduleConnectorLayout = () => {
+    clearTimeout(connectorResizeTimer);
+    connectorResizeTimer = setTimeout(layoutTimelineConnectors, 60);
+  };
+  window.addEventListener('load', layoutTimelineConnectors);
+  window.addEventListener('resize', scheduleConnectorLayout);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(layoutTimelineConnectors);
+  }
+  layoutTimelineConnectors();
+})();
+(function(){
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+
+      tabs.forEach(t => {
+        t.classList.toggle('active', t === tab);
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+
+      panels.forEach(panel => {
+        panel.hidden = panel.id !== `panel-${target}`;
+      });
+    });
+  });
+})();
+(function(){
+  const likeBtns = document.querySelectorAll('.project-like-btn');
+  likeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const liked = btn.classList.toggle('liked');
+      const card = btn.closest('.project-card');
+      const displayEl = card ? card.querySelector('.likes-display') : null;
+      if (!displayEl) return;
+      let count = parseInt(displayEl.textContent, 10) || 0;
+      count = liked ? count + 1 : count - 1;
+      displayEl.textContent = count;
+    });
+  });
+})();
+(function(){
+  const SLIDES = [
+    {
+      title: "Bangladeshi Student Secures UK Patent for AI-Powered Wearable Health Device",
+      subtitle: "The Daily Star",
+      timeline: "November 5, 2025",
+      tagline: "Coverage of the UK design patent for an AI-powered wearable health monitoring system — covering real-time biometrics, anomaly detection, and emergency SOS alerts.",
+      likes: 11,
+      image: "assets/media-daily-star.png",
+      imageTag: "Media Coverage",
+      ctaLabel: "Read More →",
+      ctaHref: "https://www.thedailystar.net/campus/noticeboard/news/bangladeshi-student-secures-uk-patent-ai-powered-wearable-health-device"
+    },
+    {
+      title: "Bangladeshi Student in USA Secures UK Patent for AI-Powered Health Device, Plans to Advance U.S. Healthcare",
+      subtitle: "The Bangladesh Today",
+      timeline: "October 1, 2025",
+      tagline: "A feature covering the development of my healthcare innovation and my plans to advance AI-supported healthcare solutions in the United States.",
+      likes: 8,
+      image: "assets/media-bangladesh-today-v2.png",
+      imageTag: "Media Coverage",
+      ctaLabel: "Read More →",
+      ctaHref: "https://thebangladeshtoday.com/?p=30297"
+    },
+    {
+      title: "Bangladeshi Graduate Student Secures UK Design Patent for AI-Powered Health Monitoring System",
+      subtitle: "Next Gen Leaders Pakistan",
+      timeline: "Instagram",
+      tagline: "An international social feature on the AI-powered wearable — tracking heart rate, blood pressure, oxygen saturation, and body temperature, with real-time anomaly detection and emergency alerts.",
+      likes: 6,
+      image: "assets/media-nextgen-leaders.png",
+      imageTag: "Media Coverage",
+      ctaLabel: "View Feature →",
+      ctaHref: "https://www.instagram.com/p/DXMEF0mALLt/"
+    }
+  ];
+
+  let active = 0;
+  const likedState = SLIDES.map(() => false);
+  const likeCounts = SLIDES.map(s => s.likes);
+
+  const container = document.getElementById('slideContainer');
+  const dotsWrap = document.getElementById('dots');
+
+  function initial(str){
+    return str.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  }
+
+  SLIDES.forEach((slide, i) => {
+    const el = document.createElement('div');
+    el.className = 'slide';
+    el.dataset.index = i;
+    el.innerHTML = `
+      <div class="slide-photo" style="background-image:url('${slide.image}')">
+        <span class="slide-photo-tag">${slide.imageTag}</span>
+      </div>
+      <div class="slide-body">
+        <div class="slide-outlet">${slide.subtitle}<span class="dot-sep"></span>${slide.timeline}</div>
+        <div class="slide-title">${slide.title}</div>
+        <div class="slide-tagline">${slide.tagline}</div>
+        <div class="slide-footer">
+          <a class="slide-cta" href="${slide.ctaHref}" target="_blank" rel="noopener">${slide.ctaLabel}</a>
+          <button class="like-btn" data-index="${i}" aria-label="Like this feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            <span class="like-count">${slide.likes}</span>
+          </button>
+        </div>
+      </div>
+    `;
+    container.appendChild(el);
+
+    const dot = document.createElement('button');
+    dot.className = 'dot';
+    dot.dataset.index = i;
+    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    dotsWrap.appendChild(dot);
+  });
+
+  const slideEls = Array.from(container.querySelectorAll('.slide'));
+  const dotEls = Array.from(dotsWrap.querySelectorAll('.dot'));
+
+  function relOffset(i, activeIndex, total){
+    let diff = i - activeIndex;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  }
+
+  function layout(){
+    const total = SLIDES.length;
+    slideEls.forEach((el, i) => {
+      const offset = relOffset(i, active, total);
+      const abs = Math.abs(offset);
+      el.classList.toggle('is-active', offset === 0);
+
+      if (abs > 2) {
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
+        el.style.transform = `translateX(${offset > 0 ? 640 : -640}px) scale(0.7)`;
+        return;
+      }
+
+      const tx = offset * 460;
+      const tz = -abs * 180;
+      const rot = offset * -28;
+      const scale = 1 - abs * 0.14;
+      const opacity = 1 - abs * 0.35;
+
+      el.style.zIndex = String(100 - abs);
+      el.style.opacity = String(Math.max(opacity, 0.25));
+      el.style.pointerEvents = offset === 0 ? 'auto' : 'auto';
+      el.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${rot}deg) scale(${scale})`;
+    });
+    dotEls.forEach((dot, i) => dot.classList.toggle('active', i === active));
+  }
+
+  function goTo(i){
+    const total = SLIDES.length;
+    active = ((i % total) + total) % total;
+    layout();
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(active - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(active + 1));
+
+  slideEls.forEach((el, i) => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.like-btn') || e.target.closest('.slide-cta')) return;
+      if (i !== active) goTo(i);
+    });
+  });
+
+  dotEls.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') goTo(active - 1);
+    if (e.key === 'ArrowRight') goTo(active + 1);
+  });
+
+  container.addEventListener('click', (e) => {
+    const btn = e.target.closest('.like-btn');
+    if (!btn) return;
+    const i = Number(btn.dataset.index);
+    likedState[i] = !likedState[i];
+    likeCounts[i] += likedState[i] ? 1 : -1;
+    btn.classList.toggle('liked', likedState[i]);
+    btn.querySelector('.like-count').textContent = likeCounts[i];
+  });
+
+  layout();
+})();
+
+(function(){
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
+  const spySections = document.querySelectorAll('main > section[id]');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  spySections.forEach((s) => spy.observe(s));
+})();
 </script>
 
 </body>
